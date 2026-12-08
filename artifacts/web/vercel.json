@@ -12,7 +12,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; img-src 'self' data: https:; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         },
         {
           "key": "Referrer-Policy",
@@ -43,12 +43,7 @@
     { "source": "/admin.sunny.j0hn", "destination": "/", "permanent": false },
     { "source": "/spa-admin", "destination": "/", "permanent": false },
     { "source": "/order-list", "destination": "/", "permanent": false },
-    { "source": "/request-access", "destination": "/", "permanent": false }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/request-access", "destination": "/", "permanent": false },
+    { "source": "/request-quote", "destination": "/quote", "permanent": false }
   ]
 }

@@ -1,14 +1,20 @@
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, Clock, Mail, ShieldCheck } from "lucide-react";
 import { quoteTypes } from "@/data/quote-types";
+import MobileNav from "@/components/MobileNav";
+import Seo from "@/components/Seo";
+import siteSeo from "@/data/site-seo.json";
 import sunnyLogo from "@assets/image_1775118121182.png";
 
 export default function Quote() {
   const visibleTypes = quoteTypes.filter((type) => !type.hidden);
   const otherType = quoteTypes.find((type) => type.id === "other");
 
+  const meta = siteSeo.pages["/quote"];
+
   return (
     <div className="min-h-screen bg-slate-50 text-foreground font-sans">
+      <Seo title={meta.title} description={meta.description} path="/quote" />
       <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <Link href="/" className="flex items-center gap-3" data-testid="link-quote-home">
@@ -17,14 +23,17 @@ export default function Quote() {
               Sunny Electronics Corp.
             </span>
           </Link>
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            data-testid="link-quote-back-home"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Home
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="hidden items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-foreground sm:flex"
+              data-testid="link-quote-back-home"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to Home
+            </Link>
+            <MobileNav />
+          </div>
         </div>
       </nav>
 
@@ -76,7 +85,7 @@ export default function Quote() {
                 <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
                   {type.tagline}
                 </p>
-                <p className="mt-2 text-xs font-medium text-slate-500">
+                <p className="mt-2 text-xs font-medium text-slate-700">
                   {type.examples}
                 </p>
                 <span className="mt-auto flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary">

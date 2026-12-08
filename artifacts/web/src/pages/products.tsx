@@ -13,6 +13,9 @@ import {
   Timer,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import MobileNav from "@/components/MobileNav";
+import Seo from "@/components/Seo";
+import { datasheetLabel, specForProduct } from "@/data/catalog-specs";
 import {
   OFFICIAL_PRODUCT_SECTIONS,
   officialProducts,
@@ -20,6 +23,7 @@ import {
   type OfficialProduct,
   type OfficialProductSection,
 } from "@/data/official-products";
+import siteSeo from "@/data/site-seo.json";
 import sunnyLogo from "@assets/image_1775118121182.png";
 
 const INITIAL_VISIBLE_PRODUCTS = 18;
@@ -51,6 +55,7 @@ const sectionDetails: Record<
 };
 
 function ProductCard({ product }: { product: OfficialProduct }) {
+  const record = specForProduct(product.id);
   return (
     <article
       className="group flex h-full flex-col overflow-hidden border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
@@ -60,6 +65,8 @@ function ProductCard({ product }: { product: OfficialProduct }) {
         <img
           src={product.imagePath}
           alt={`${product.model} ${product.deviceType}`}
+          width={320}
+          height={192}
           className="h-full w-full object-contain mix-blend-multiply transition duration-300 group-hover:scale-105"
           loading="lazy"
         />
@@ -73,7 +80,9 @@ function ProductCard({ product }: { product: OfficialProduct }) {
           {product.section}
         </p>
         <h3 className="mt-1 font-mono text-xl font-bold text-slate-950">
-          {product.model}
+          <Link href={`/products/${product.id}`} className="hover:text-primary">
+            {product.model}
+          </Link>
         </h3>
 
         <dl className="mt-4 grid gap-2 text-sm">
@@ -108,14 +117,14 @@ function ProductCard({ product }: { product: OfficialProduct }) {
         <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
           <Button variant="outline" className="h-10 gap-1.5 bg-white px-2" asChild>
             <a
-              href={product.datasheetUrl}
+              href={record?.datasheetUrl || product.datasheetUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label={`Open ${product.model} datasheet PDF`}
               data-testid={`datasheet-${product.id}`}
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
-              Datasheet PDF
+              {datasheetLabel(record)}
             </a>
           </Button>
           <Button className="h-10 px-2" asChild>
@@ -163,8 +172,11 @@ export default function Products() {
     setVisibleCount(INITIAL_VISIBLE_PRODUCTS);
   };
 
+  const meta = siteSeo.pages["/products"];
+
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-950">
+      <Seo title={meta.title} description={meta.description} path="/products" />
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 lg:flex-row lg:items-center">
           <Link href="/" className="flex shrink-0 items-center gap-3">
@@ -199,12 +211,15 @@ export default function Products() {
             />
           </label>
 
-          <Link href="/request-quote">
-            <Button className="h-12">Request Quote</Button>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/request-quote">
+              <Button className="h-12">Request Quote</Button>
+            </Link>
+            <MobileNav />
+          </div>
         </div>
 
-        <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-5 pb-4 text-sm font-semibold">
+        <nav className="mx-auto hidden max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-5 pb-4 text-sm font-semibold lg:flex">
           <Link href="/" className="text-slate-600 hover:text-primary">
             <ArrowLeft className="mr-1 inline h-4 w-4" />
             Home
@@ -228,11 +243,11 @@ export default function Products() {
         <section className="border-b border-slate-200 bg-slate-100">
           <div className="mx-auto max-w-7xl px-5 py-12">
             <div className="max-w-4xl">
-              <p className="mb-3 text-sm font-bold uppercase tracking-wide text-primary">
-                Verified Sunny Products
+              <p className="mb-3 text-lg font-bold uppercase tracking-wide text-primary md:text-2xl">
+                Sunny Products
               </p>
               <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
-                96 public models across four frequency-control families.
+                4 Main Frequency-Control Models
               </h1>
               <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600">
                 Browse every public model listed by Sunny Electronics. Tuning-fork
@@ -305,7 +320,7 @@ export default function Products() {
                 {normalizedQuery ? " across all four families" : " in this family"}.
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
               <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
               Public catalog data only
             </div>
@@ -352,8 +367,8 @@ export default function Products() {
                 Technical and quality documents
               </h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Every model above links to its official public datasheet. Use the
-                document center for published certificates and quality files.
+                Every model above opens its specification sheet or the matching 2026 e-catalog page.
+                Use the document center for published certificates and quality files.
               </p>
               <Button variant="outline" className="mt-5 bg-white" asChild>
                 <Link href="/documents">Open Documents</Link>

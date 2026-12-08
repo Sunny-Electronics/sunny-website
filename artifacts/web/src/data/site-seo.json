@@ -1,0 +1,77 @@
+{
+  "siteUrl": "https://www.sunnykr.com",
+  "siteName": "Sunny Electronics Corp.",
+  "ogImage": "https://www.sunnykr.com/opengraph.jpg",
+  "pages": {
+    "/": {
+      "title": "Sunny Electronics Corp. | Frequency Control Since 1966",
+      "description": "Sunny Electronics Corp. designs crystal units, oscillators, VCXOs, and TCXOs. Browse the public catalog, stock quantities, datasheets, and request a quote."
+    },
+    "/products": {
+      "title": "Product Catalog | Sunny Electronics Corp.",
+      "description": "Browse 96 public Sunny models across crystal units, crystal oscillators, VCXOs, and TCXOs, with datasheets and quote requests."
+    },
+    "/part-number-generator": {
+      "title": "Part Number Generator | Sunny Electronics Corp.",
+      "description": "Build a Sunny-style part number for crystal units, oscillators, and 32.768 kHz products, then add it to an RFQ."
+    },
+    "/stock": {
+      "title": "Public Stock Check | Sunny Electronics Corp.",
+      "description": "Check public Sunny stock by stock number, part number, and quantity, then request a quote for a listed item."
+    },
+    "/quote": {
+      "title": "Request a Quote | Sunny Electronics Corp.",
+      "description": "Request a Sunny quote for crystal units, oscillators, VCXOs, TCXOs, or tuning-fork crystals. Pricing is confirmed by quotation."
+    },
+    "/industries": {
+      "title": "Industries | Sunny Electronics Corp.",
+      "description": "See how Sunny frequency-control components are used in automotive, communications, industrial, and electronics programs."
+    },
+    "/quality": {
+      "title": "Quality | Sunny Electronics Corp.",
+      "description": "Review Sunny's public quality documents and request product-specific quality files through the RFQ form."
+    },
+    "/documents": {
+      "title": "Documents and Certificates | Sunny Electronics Corp.",
+      "description": "Open public Sunny certificates, spec sheets, and the 2026 e-catalog, including ISO 14001 and IATF 16949."
+    },
+    "/legal": {
+      "title": "Legal | Sunny Electronics Corp.",
+      "description": "Read SunnyKR legal terms, document notices, and how to contact Sunny about privacy or RFQ questions."
+    },
+    "/404": {
+      "title": "Page Not Found | Sunny Electronics Corp.",
+      "description": "This Sunny Electronics page does not exist. Go to the catalog, request a quote, or return home."
+    }
+  },
+  "quoteTypes": {
+    "ats": {
+      "title": "ATS Crystal Quote | Sunny Electronics Corp.",
+      "description": "Request a quote for Sunny ATS and through-hole crystal units. Include frequency, load capacitance, and expected annual usage."
+    },
+    "smd-crystal": {
+      "title": "SMD Crystal Quote | Sunny Electronics Corp.",
+      "description": "Request a quote for Sunny SMD crystal units, including package, frequency, tolerance, and expected annual usage."
+    },
+    "smd-oscillator": {
+      "title": "SMD Oscillator Quote | Sunny Electronics Corp.",
+      "description": "Request a quote for Sunny SMD crystal oscillators. Include series, frequency, supply voltage, and expected annual usage."
+    },
+    "vcxo": {
+      "title": "VCXO Quote | Sunny Electronics Corp.",
+      "description": "Request a quote for a Sunny voltage-controlled crystal oscillator, including frequency, output, and expected annual usage."
+    },
+    "tcxo": {
+      "title": "TCXO Quote | Sunny Electronics Corp.",
+      "description": "Request a quote for a Sunny TCXO or VCTCXO, including stability, output, and expected annual usage."
+    },
+    "tuning-fork": {
+      "title": "Tuning Fork Crystal Quote | Sunny Electronics Corp.",
+      "description": "Request a quote for Sunny 32.768 kHz tuning-fork crystals, including package and expected annual usage."
+    },
+    "other": {
+      "title": "Other Product Quote | Sunny Electronics Corp.",
+      "description": "Send Sunny what you know about a frequency-control part and request a quote."
+    }
+  }
+}

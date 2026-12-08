@@ -285,27 +285,36 @@ export default function SunnyChatButton() {
 
   if (!isOpen) {
     return (
-      <button
-        type="button"
-        className="fixed bottom-5 right-5 z-50 inline-flex h-14 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-xl transition hover:-translate-y-0.5 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        aria-label="Chat with Sunny"
-        onClick={() => setIsOpen(true)}
+      <div
+        data-sunny-chat
+        className="shrink-0 border-t border-slate-200 bg-white"
+        style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
       >
-        <MessageCircle className="h-5 w-5" aria-hidden="true" />
-        Chat with Sunny
-      </button>
+        <div className="mx-auto flex max-w-7xl justify-end px-4 py-2">
+          <button
+            type="button"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            aria-label="Chat with Sunny"
+            onClick={() => setIsOpen(true)}
+          >
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            Chat with Sunny
+          </button>
+        </div>
+      </div>
     );
   }
 
   return (
     <section
-      className="fixed bottom-5 right-5 z-50 flex h-[min(620px,calc(100vh-40px))] w-[min(380px,calc(100vw-40px))] flex-col overflow-hidden rounded-lg border border-border bg-background shadow-2xl"
+      data-sunny-chat
+      className="flex h-[min(620px,70dvh)] w-full shrink-0 flex-col overflow-hidden border-t border-border bg-background shadow-2xl"
       aria-label="Sunnychat"
     >
       <div className="flex items-center justify-between border-b border-border bg-primary px-4 py-3 text-primary-foreground">
         <div>
           <div className="text-sm font-semibold">Sunnychat</div>
-          <div className="text-xs opacity-85">
+          <div className="text-xs text-white">
             Sunny catalog, R&D, QA, RFQ support
           </div>
         </div>

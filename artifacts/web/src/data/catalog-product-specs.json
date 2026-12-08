@@ -1,0 +1,1620 @@
+{
+  "source": "Sunny Electronics E-Catalog 2026 and the approved public catalog",
+  "catalogPdf": "/documents/sunny-e-catalog-2026.pdf",
+  "products": [
+    {
+      "id": "sx-a21",
+      "model": "SX-A21",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=14",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 14,
+      "specs": {
+        "Frequency range": "20.000 to 60.000 MHz",
+        "Operating temperature": "-40 to +105 \u2103, -40 to +125 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b130 to \u00b1100 ppm(-40 to +105 \u2103); \u00b150 to \u00b1100 ppm(-40 to +125 \u2103)",
+        "Load capacitance": "8 pF(STD), Custom CL\u22656 pF or Series Resonant",
+        "Drive level": "10 \u33bc(100 \u33bc Max.)",
+        "Aging": "\u00b15 ppm/year Max."
+      },
+      "dimensions": "2.0 \u00d7 1.6 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-16",
+      "model": "SX-16",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=26",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 26,
+      "specs": {
+        "Frequency range": "24.000 to 54.000 MHz",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103, or specify",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b110 to \u00b150 ppm(-20 to +70 \u2103); \u00b120 to \u00b1100 ppm(-40 to +85 \u2103)",
+        "Load capacitance": "8 pF(STD), Custom CL \u22656 pF",
+        "Drive level": "10 \u33bc(100 \u33bc Max.)",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "1.6 \u00d7 1.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-a32",
+      "model": "SX-A32",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=16",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 16,
+      "specs": {
+        "Frequency range": "12.000 to 54.000 MHz",
+        "Operating temperature": "-40 to +105 \u2103, -40 to +125 \u2103, -40 to +150 \u2103",
+        "Storage temperature": "-55 to +150 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b130 to \u00b1100 ppm(-40 to +105 \u2103), \u00b150 to \u00b1100 ppm(-40 to +125 \u2103); \u00b1150 to \u00b1200 ppm(-40 to +150 \u2103)",
+        "Load capacitance": "12 pF(STD), Custom CL\u22658 pF or Series Resonant",
+        "Drive level": "10 \u33bc(100 \u33bc Max.)",
+        "Aging": "\u00b15 ppm/year Max."
+      },
+      "dimensions": "3.2 \u00d7 2.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-a8",
+      "model": "SX-A8",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=17",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 17,
+      "specs": {
+        "Frequency range": "8.000 to 54.000 MHz",
+        "Operating temperature": "-40 to +105 \u2103, -40 to +125 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b130 to \u00b1100 ppm(-40 to +105 \u2103); \u00b150 to \u00b1100 ppm(-40 to +125 \u2103)",
+        "Load capacitance": "18 pF(STD), Custom CL\u226510 pF or Series Resonant",
+        "Drive level": "10 \u33bc(100 \u33bc Max.)",
+        "Aging": "\u00b15 ppm/year Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-21",
+      "model": "SX-21",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=27",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 27,
+      "specs": {
+        "Frequency range": "20.000 to 60.000 MHz",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103, or specify",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b110 to \u00b150 ppm(-20 to +70 \u2103); \u00b120 to \u00b1100 ppm(-40 to +85 \u2103)",
+        "Load capacitance": "8 pF(STD), Custom CL \u22656 pF",
+        "Drive level": "10 \u33bc(200 \u33bc Max.)",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "2.0 \u00d7 1.6 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-22",
+      "model": "SX-22",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=28",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 28,
+      "specs": {
+        "Frequency range": "16.000 to 54.000 MHz",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103, or specify",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b110 to \u00b150 ppm(-20 to +70 \u2103); \u00b120 to \u00b1100 ppm(-40 to +85 \u2103)",
+        "Load capacitance": "8 pF(STD), Custom CL\u22656 pF",
+        "Drive level": "10 \u33bc(200 \u33bc Max.)",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "2.5 \u00d7 2.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-32",
+      "model": "SX-32",
+      "datasheetUrl": "/documents/sx-32-spec-sheet.pdf",
+      "datasheetKind": "datasheet",
+      "catalogPage": 29,
+      "specs": {
+        "Frequency range": "12.000 to 54.000 MHz",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103, or specify",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b110 to \u00b150 ppm(-20 to +70 \u2103); \u00b120 to \u00b1100 ppm(-40 to +85 \u2103)",
+        "Load capacitance": "12 pF(STD), Custom CL\u22658 pF or Series Resonant",
+        "Drive level": "10 \u33bc(200 \u33bc Max.)",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "3.2 \u00d7 2.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-8",
+      "model": "SX-8",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=30",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 30,
+      "specs": {
+        "Frequency range": "8.000 to 54.000 MHz",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103, or specify",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b110 to \u00b150 ppm(-20 to +70 \u2103); \u00b120 to \u00b1100 ppm(-40 to +85 \u2103)",
+        "Load capacitance": "18 pF(STD), Custom CL\u226510 pF or Series Resonant",
+        "Drive level": "10 \u33bc(200 \u33bc Max.)",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-6",
+      "model": "SX-6",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-7",
+      "model": "SX-7",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=31",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 31,
+      "specs": {
+        "Frequency range": "6.000 to 125.000 MHz",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103, or specify",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b110 to \u00b150 ppm(-20 to +70 \u2103); \u00b120 to \u00b1100 ppm(-40 to +85 \u2103)",
+        "Load capacitance": "18 pF(STD), Custom CL\u226510 pF or Series Resonant",
+        "Drive level": "10 \u33bc(200 \u33bc Max.)",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "7.0 \u00d7 5.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-1",
+      "model": "SX-1",
+      "datasheetUrl": "/documents/sx-1-spec-sheet.pdf",
+      "datasheetKind": "datasheet",
+      "catalogPage": 32,
+      "specs": {
+        "Frequency range": "3.2768 to 60.000 MHz",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103, or specify",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b110 to \u00b150 ppm(-20 to +70 \u2103); \u00b120 to \u00b1100 ppm(-40 to +85 \u2103)",
+        "Load capacitance": "18 pF(STD), Custom CL\u226510 pF or Series Resonant",
+        "Drive level": "100 \u33bc(1000 \u33bc Max.)",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "12.8 \u00d7 5.0 mm max; 4.40 mm max height",
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-3",
+      "model": "SX-3",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=33",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 33,
+      "specs": {
+        "Frequency range": "3.2768 to 60.000 MHz",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103, or specify",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b110 to \u00b150 ppm(-20 to +70 \u2103); \u00b120 to \u00b1100 ppm(-40 to +85 \u2103)",
+        "Load capacitance": "18 pF(STD), Custom CL\u226510 pF or Series Resonant",
+        "Drive level": "100 \u33bc(1000 \u33bc Max.)",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "12.8 \u00d7 5.0 mm max; 3.20 mm max height",
+      "frequencySummary": null
+    },
+    {
+      "id": "sx-5",
+      "model": "SX-5",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "ats-series",
+      "model": "ATS SERIES",
+      "datasheetUrl": "/documents/ats-series-spec-sheet.pdf",
+      "datasheetKind": "datasheet",
+      "catalogPage": 34,
+      "specs": {
+        "Frequency range": "3.2768 to 60.000 MHz",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103, or specify",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b110 to \u00b150 ppm(-20 to +70 \u2103); \u00b120 to \u00b1100 ppm(-40 to +85 \u2103)",
+        "Load capacitance": "18 pF(STD), Custom CL\u226510 pF or Series Resonant",
+        "Drive level": "100 \u33bc(1000 \u33bc Max.)",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "um-1",
+      "model": "UM-1",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "um-5",
+      "model": "UM-5",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "hc-49u",
+      "model": "HC-49U",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=35",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 35,
+      "specs": {
+        "Frequency range": "1.700 to 60.000 MHz",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103, or specify",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency tolerance": "\u00b115, \u00b130, \u00b150 ppm(STD), or specify",
+        "Frequency stability": "\u00b110 to \u00b150 ppm(-20 to +70 \u2103); \u00b120 to \u00b1100 ppm(-40 to +85 \u2103)",
+        "Load capacitance": "18 pF(STD), Custom CL\u226510 pF or Series Resonant",
+        "Drive level": "100 \u33bc(1000 \u33bc Max.)",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "12.8 \u00d7 5.0 \u00d7 4.4 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "hc-49-t",
+      "model": "HC-49/T",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "cs-3215",
+      "model": "CS-3215",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=41",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 41,
+      "specs": {
+        "Frequency": "32.768 kHz",
+        "Frequency tolerance": "\u00b120 ppm",
+        "Load capacitance": "12.5 pF, 9.0 pF, 7.0 pF",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Drive level": "1 \u33bc Max.",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "3.2 \u00d7 1.5 mm; 0.9 mm max height",
+      "frequencySummary": null
+    },
+    {
+      "id": "cs-146",
+      "model": "CS-146",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=43",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 43,
+      "specs": {
+        "Frequency": "32.768 kHz",
+        "Frequency tolerance": "\u00b120 ppm",
+        "Load capacitance": "12.5 pF, 9.0 pF, 7.0 pF",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Drive level": "1 \u33bc Max.",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "7.0 \u00d7 1.5 mm max; 1.4 mm max height",
+      "frequencySummary": null
+    },
+    {
+      "id": "cs-306",
+      "model": "CS-306",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=44",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 44,
+      "specs": {
+        "Frequency": "32.768 kHz",
+        "Frequency tolerance": "\u00b120 ppm",
+        "Load capacitance": "12.5 pF, 9.0 pF, 7.0 pF",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Drive level": "1 \u33bc Max.",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "7.9 \u00d7 3.7 mm; 2.5 mm max height",
+      "frequencySummary": null
+    },
+    {
+      "id": "cs-519",
+      "model": "CS-519",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=42",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 42,
+      "specs": {
+        "Frequency": "32.768 kHz",
+        "Frequency tolerance": "\u00b120 ppm",
+        "Load capacitance": "9.0 pF, 12.5 pF",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Drive level": "1 \u33bc Max.",
+        "Aging": "\u00b13 ppm/year Max."
+      },
+      "dimensions": "4.9 \u00d7 1.8 mm; 1.0 mm max height",
+      "frequencySummary": null
+    },
+    {
+      "id": "ch-206",
+      "model": "CH-206",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "slo-g32",
+      "model": "SLO-G32",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=71",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 71,
+      "specs": {
+        "Output": "LVDS",
+        "Frequency range": "10.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "3.2 \u00d7 2.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "spo-g32",
+      "model": "SPO-G32",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=62",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 62,
+      "specs": {
+        "Output": "LVPECL",
+        "Frequency": "12.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "3.2 \u00d7 2.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "dco-22",
+      "model": "DCO-22",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "spv-g32",
+      "model": "SPV-G32",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=88",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 88,
+      "specs": {
+        "Output": "LVPECL",
+        "Frequency range": "10.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "3.2 \u00d7 2.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "slv-g32",
+      "model": "SLV-G32",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=94",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 94,
+      "specs": {
+        "Output": "LVDS",
+        "Frequency range": "10.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "3.2 \u00d7 2.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-a22",
+      "model": "SCO-A22",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=23",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 23,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "2.000 MHz to 50.000 MHz",
+        "Supply voltage": "1.8 VDC \u00b1 5 %, 2.5 VDC \u00b1 5 %, 3.3 VDC \u00b1 10 %",
+        "Operating temperature": "-40 to +85 \u2103, -40 to +105 \u2103, -40 to +125 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "2.5 \u00d7 2.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-21-32-768khz",
+      "model": "SCO-21(32.768KHz)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=53",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 53,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency": "32.768 kHz",
+        "Supply voltage": "1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max.",
+        "Input current (conventional type)": "0.7 mA(1.8VDC) Max, 1.5 mA(2.5VDC, 3.3VDC) Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-22-32-768khz-low-current",
+      "model": "SCO-22(32.768KHz-Low current)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=54",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 54,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency": "32.768 kHz",
+        "Supply voltage": "1.5 VDC \u00b15 %, 1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %; 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max.",
+        "Input current (low current type)": "10 \u3382 typical, 15 \u3382 Max. (1.8V, 2.5V, 3.3V)"
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-32-32-768khz-low-current",
+      "model": "SCO-32(32.768KHz-Low current)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=54",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 54,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency": "32.768 kHz",
+        "Supply voltage": "1.5 VDC \u00b15 %, 1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %; 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max.",
+        "Input current (low current type)": "10 \u3382 typical, 15 \u3382 Max. (1.8V, 2.5V, 3.3V)"
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-53-32-768khz-low-current",
+      "model": "SCO-53(32.768KHz-Low current)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=55",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 55,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency": "32.768 kHz",
+        "Supply voltage": "1.5 VDC \u00b15 %, 1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %; 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max.",
+        "Input current (low current type)": "10 \u3382 typical, 15 \u3382 Max. (1.8V, 2.5V, 3.3V)"
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-10-32-768khz-low-current",
+      "model": "SCO-10(32.768KHz-Low current)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=55",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 55,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency": "32.768 kHz",
+        "Supply voltage": "1.5 VDC \u00b15 %, 1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %; 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max.",
+        "Input current (low current type)": "10 \u3382 typical, 15 \u3382 Max. (1.8V, 2.5V, 3.3V)"
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "dco-32",
+      "model": "DCO-32",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-a32",
+      "model": "SCO-A32",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=24",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 24,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "2.000 MHz to 50.000 MHz",
+        "Supply voltage": "1.8 VDC \u00b1 5 %, 2.5 VDC \u00b1 5 %, 3.3 VDC \u00b1 10 %",
+        "Operating temperature": "-40 to +85 \u2103, -40 to +105 \u2103, -40 to +125 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "3.2 \u00d7 2.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-a53",
+      "model": "SCO-A53",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=25",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 25,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "2.000 MHz to 50.000 MHz",
+        "Supply voltage": "1.8 VDC \u00b1 5 %, 2.5 VDC \u00b1 5 %, 3.3 VDC \u00b1 10 %",
+        "Operating temperature": "-40 to +85 \u2103, -40 to +105 \u2103, -40 to +125 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-21",
+      "model": "SCO-21",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=47",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 47,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "20.000 MHz to 50.000 MHz",
+        "Supply voltage": "1.8 VDC \u00b1 5 %, 2.5 VDC \u00b1 5 %, 3.3 VDC \u00b1 10 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "2.0 \u00d7 1.6 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-22-series",
+      "model": "SCO-22 Series",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=48",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 48,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "10.000 ~ 50 MHz (0.9 VDC ~ 1.5 VDC); 2.000 ~ 60 MHz (1.8 VDC ~ 5.0 VDC)",
+        "Supply voltage": "0.9, 1.2, 1.5, 1.8, 2.5, 3.3 & 5.0 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-22-32-768khz",
+      "model": "SCO-22(32.768KHz)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=54",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 54,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency": "32.768 kHz",
+        "Supply voltage": "1.5 VDC \u00b15 %, 1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %; 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max.",
+        "Input current (conventional type)": "0.7mA Max (1.5V, 1.8V ), 1.5mA Max (2.5V, 3.3V )"
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-22-20khz",
+      "model": "SCO-22(20KHz)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=56",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 56,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "18.000 kHz to 20.000 kHz",
+        "Supply voltage": "1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-32-series",
+      "model": "SCO-32 Series",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=50",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 50,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "10.000 ~ 50 MHz (0.9 VDC ~ 1.5 VDC); 2.000 ~ 60 MHz (1.8 VDC ~ 5.0 VDC)",
+        "Supply voltage": "0.9, 1.2, 1.5, 1.8, 2.5, 3.3 & 5.0 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-32-32-768-khz",
+      "model": "SCO-32(32.768 kHz)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=54",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 54,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency": "32.768 kHz",
+        "Supply voltage": "1.5 VDC \u00b15 %, 1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %; 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max.",
+        "Input current (conventional type)": "0.7mA Max (1.5V, 1.8V ), 1.5mA Max (2.5V, 3.3V )"
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-32-20khz",
+      "model": "SCO-32(20KHz)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=56",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 56,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "18.000 kHz to 20.000 kHz",
+        "Supply voltage": "1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "spo-32",
+      "model": "SPO-32",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=61",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 61,
+      "specs": {
+        "Output": "LVPECL",
+        "Frequency range": "13.500 MHz to 66.666 MHz",
+        "Supply voltage": "3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "3.2 \u00d7 2.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "slo-32",
+      "model": "SLO-32",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=70",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 70,
+      "specs": {
+        "Output": "LVDS",
+        "Frequency range": "13.5MHz to 66.666 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "3.2 \u00d7 2.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-53-series",
+      "model": "SCO-53 Series",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=51",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 51,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "1.000 MHz to 156.250 MHz",
+        "Supply voltage": "1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %, 5.0 VDC",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-53-32-768-khz",
+      "model": "SCO-53(32.768 kHz)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=55",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 55,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency": "32.768 kHz",
+        "Supply voltage": "1.5 VDC \u00b15 %, 1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %; 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max.",
+        "Input current (conventional type)": "0.7mA Max (1.5V, 1.8V ), 1.5mA Max (2.5V, 3.3V )"
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-53-20khz",
+      "model": "SCO-53(20KHz)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=57",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 57,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "18.000 kHz to 20.000 kHz",
+        "Supply voltage": "1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "spo-53",
+      "model": "SPO-53",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=63",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 63,
+      "specs": {
+        "Output": "LVPECL",
+        "Frequency range": "13.500 MHz to 156.250 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "spo-g53",
+      "model": "SPO-G53",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=64",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 64,
+      "specs": {
+        "Output": "LVPECL",
+        "Frequency range": "10.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "slo-53",
+      "model": "SLO-53",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=72",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 72,
+      "specs": {
+        "Output": "LVDS",
+        "Frequency range": "13.5000 MHz to 156.250 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "slo-g53",
+      "model": "SLO-G53",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=73",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 73,
+      "specs": {
+        "Output": "LVDS",
+        "Frequency range": "10.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sho-53",
+      "model": "SHO-53",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=78",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 78,
+      "specs": {
+        "Output": "HCSL",
+        "Frequency range": "27MHz, 100.000 MHz, 125.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-10-series",
+      "model": "SCO-10 Series",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=52",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 52,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "1.000 MHz to 170.000 MHz",
+        "Supply voltage": "1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %, 5.0 VDC \u00b110 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-10-32-768-khz",
+      "model": "SCO-10(32.768 kHz)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=55",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 55,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency": "32.768 kHz",
+        "Supply voltage": "1.5 VDC \u00b15 %, 1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %; 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max.",
+        "Input current (conventional type)": "0.7mA Max (1.5V, 1.8V ), 1.5mA Max (2.5V, 3.3V )"
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-10-20khz",
+      "model": "SCO-10(20KHz)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=57",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 57,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "18.000 kHz to 20.000 kHz",
+        "Supply voltage": "1.8 VDC \u00b15 %, 2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "spo-10",
+      "model": "SPO-10",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=65",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 65,
+      "specs": {
+        "Output": "LVPECL",
+        "Frequency range": "13.500 MHz to 212.500 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": "7.0 \u00d7 5.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "spo-g10",
+      "model": "SPO-G10",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=66",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 66,
+      "specs": {
+        "Output": "LVPECL",
+        "Frequency range": "10.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "7.0 \u00d7 5.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "slo-10",
+      "model": "SLO-10",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=74",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 74,
+      "specs": {
+        "Output": "LVDS",
+        "Frequency range": "13.5000 MHz to 156.250 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": "7.0 \u00d7 5.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "slo-g10",
+      "model": "SLO-G10",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=75",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 75,
+      "specs": {
+        "Output": "LVDS",
+        "Frequency range": "10.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "7.0 \u00d7 5.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sho-10",
+      "model": "SHO-10",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=79",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 79,
+      "specs": {
+        "Output": "HCSL",
+        "Frequency range": "27MHz, 100.000 MHz, 125.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": "7.0 \u00d7 5.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-02",
+      "model": "SCO-02",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=58",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 58,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "1.000 to 200.0 MHz",
+        "Supply voltage": "1.8 VDC \u00b15%, 2.5 VDC \u00b15%, V3.3 VDC \u00b110%, 5.0 VDC \u00b110%",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "20.7 \u00d7 13.06 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sco-06",
+      "model": "SCO-06",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=59",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 59,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "1.000 to 200.0 MHz",
+        "Supply voltage": "1.8 VDC \u00b15%, 2.5 VDC \u00b15%, V3.3 VDC \u00b110%, 5.0 VDC \u00b110%",
+        "Operating temperature": "0 to +70 \u2103, -20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "12.7 \u00d7 12.7 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "spo-02",
+      "model": "SPO-02",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "slo-02",
+      "model": "SLO-02",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "svk",
+      "model": "SVK",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=80",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 80,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "24.000 MHz to 54.000 MHz",
+        "Supply voltage": "3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b130 ppm, \u00b150 ppm; \u00b180 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "2.5 \u00d7 2.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "svj",
+      "model": "SVJ",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=81",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 81,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "4.000 MHz to 60.000 MHz",
+        "Supply voltage": "2.5 VDC , 3.3 VDC , 5.0 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b130 ppm; \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": "3.2 \u00d7 2.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "svi",
+      "model": "SVI",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=82",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 82,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "1.000 to 80.000 MHz",
+        "Supply voltage": "2.5 VDC , 3.3 VDC , 5.0 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b130 ppm; \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "spv-g53",
+      "model": "SPV-G53",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=89",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 89,
+      "specs": {
+        "Output": "LVPECL",
+        "Frequency range": "10.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "slv-g53",
+      "model": "SLV-G53",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=95",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 95,
+      "specs": {
+        "Output": "LVDS",
+        "Frequency range": "10.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "svh-f",
+      "model": "SVH F",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=83",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 83,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "1.000 to 80.000 MHz, 96MHz, 98.304MHz; 100MHz, 122.880 MHz",
+        "Supply voltage": "2.5 VDC , 3.3 VDC , 5.0 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b130 ppm; \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "svh-m",
+      "model": "SVH M",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "spv-10-f",
+      "model": "SPV-10 F",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "spv-10-m",
+      "model": "SPV-10 M",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "spv-m10",
+      "model": "SPV-M10",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=91",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 91,
+      "specs": {
+        "Output": "LVPECL",
+        "Frequency range": "100/122.88/125/155.52/156.25 MHz",
+        "Supply voltage": "3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "7.0 \u00d7 5.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "spv-g10",
+      "model": "SPV-G10",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=90",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 90,
+      "specs": {
+        "Output": "LVPECL",
+        "Frequency range": "10.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "7.0 \u00d7 5.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "slv-10-f",
+      "model": "SLV-10 F",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "slv-10-m",
+      "model": "SLV-10 M",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "slv-m10",
+      "model": "SLV-M10",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "slv-g10",
+      "model": "SLV-G10",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=96",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 96,
+      "specs": {
+        "Output": "LVDS",
+        "Frequency range": "10.000 MHz to 400.000 MHz",
+        "Supply voltage": "2.5 VDC \u00b15 %, 3.3 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b125 ppm, \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "7.0 \u00d7 5.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "svf",
+      "model": "SVF",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=84",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 84,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "1.000 to 60.000 MHz",
+        "Supply voltage": "3.3 VDC \u00b15 %, 5.0 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b130 ppm; \u00b150 ppm, \u00b1100 ppm Max.",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "11.4 \u00d7 9.6 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sve",
+      "model": "SVE",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=85",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 85,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "1.000 to 60.000 MHz",
+        "Supply voltage": "3.3 VDC , 5.0 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b130 ppm; \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b15 ppm Max."
+      },
+      "dimensions": "13.4 \u00d7 8.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "svd",
+      "model": "SVD",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf",
+      "datasheetKind": "catalog",
+      "catalogPage": null,
+      "specs": {},
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sva-full",
+      "model": "SVA(FULL)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=86",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 86,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "1.000 to 80.000 MHz, 122.880 MHz",
+        "Supply voltage": "3.3 VDC , 5.0 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b130 ppm; \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "sva-half",
+      "model": "SVA(HALF)",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=87",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 87,
+      "specs": {
+        "Output": "CMOS",
+        "Frequency range": "1.000 to 80.000 MHz, 122.880 MHz",
+        "Supply voltage": "3.3 VDC , 5.0 VDC \u00b15 %",
+        "Operating temperature": "-20 to +70 \u2103, -40 to +85 \u2103",
+        "Storage temperature": "-55 to +125 \u2103",
+        "Frequency stability": "\u00b120 ppm, \u00b125 ppm, \u00b130 ppm; \u00b150 ppm, \u00b1100 ppm",
+        "Aging": "\u00b13 ppm Max."
+      },
+      "dimensions": null,
+      "frequencySummary": null
+    },
+    {
+      "id": "stj",
+      "model": "STJ",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=100",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 100,
+      "specs": {
+        "Output": "Clipped Sinewave",
+        "Frequency range": "13.000 MHz to 52.000 MHz; 13MHz, 16MHz, 19.2MHz, 26MHz; 30MHz, 32MHz, 38.4MHz, 40MHz",
+        "Supply voltage": "1.8 VDC to 3.0 VDC \u00b15%",
+        "Operating temperature": "-30 to +85 \u2103(Standard)",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency stability": "\u00b10.5 ppm Max. to \u00b12.0 ppm Max.",
+        "Frequency tolerance": "\u00b11.5 ppm Max."
+      },
+      "dimensions": "2.5 \u00d7 2.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sti",
+      "model": "STI",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=102",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 102,
+      "specs": {
+        "Output": "Clipped Sinewave",
+        "Frequency range": "12.000 MHz to 54.000 MHz",
+        "Supply voltage": "2.5 VDC to 3.4 VDC",
+        "Operating temperature": "-30 to +85 \u2103",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency stability": "\u00b12.0 ppm Max.",
+        "Frequency tolerance": "\u00b12.0 ppm Max."
+      },
+      "dimensions": "3.2 \u00d7 2.5 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sth",
+      "model": "STH",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=103",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 103,
+      "specs": {
+        "Output": "Clipped Sinewave",
+        "Frequency range": "10.000 MHz to 38.4 MHz",
+        "Supply voltage": "3.3 VDC \u00b1 5 %, 5.0 VDC \u00b1 5 %",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency stability": "\u00b10.5 ppm to \u00b15.0 ppm Max.",
+        "Frequency tolerance": "\u00b11.0 ppm Max."
+      },
+      "dimensions": "5.0 \u00d7 3.2 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "stg",
+      "model": "STG",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=104",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 104,
+      "specs": {
+        "Output": "Clipped Sinewave",
+        "Frequency range": "12.000 MHz to 26.000 MHz",
+        "Supply voltage": "3.3 VDC \u00b1 5 %, 5.0 VDC \u00b1 5 %",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency stability": "\u00b10.5 ppm to \u00b15.0 ppm Max.",
+        "Frequency tolerance": "\u00b12.0 ppm Max."
+      },
+      "dimensions": "7.0 \u00d7 5.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "stf",
+      "model": "STF",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=105",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 105,
+      "specs": {
+        "Output": "Clipped Sinewave",
+        "Frequency range": "10.000 MHz to 40.000 MHz",
+        "Supply voltage": "3.3 VDC \u00b15 %, 5.0 VDC \u00b15 %",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency stability": "\u00b10.5 ppm to \u00b15.0 ppm Max.",
+        "Frequency tolerance": "\u00b11.0 ppm Max."
+      },
+      "dimensions": "11.4 \u00d7 9.6 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "ste",
+      "model": "STE",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=106",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 106,
+      "specs": {
+        "Output": "Clipped Sinewave",
+        "Frequency range": "10.000 MHz to 50.000 MHz",
+        "Supply voltage": "3.3 VDC \u00b15 %, 5.0 VDC \u00b15 %",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency stability": "\u00b10.5 ppm to \u00b15.0 ppm Max.",
+        "Frequency tolerance": "\u00b11.0 ppm Max."
+      },
+      "dimensions": "11.4 \u00d7 11.6 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "stb",
+      "model": "STB",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=107",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 107,
+      "specs": {
+        "Output": "Clipped Sinewave",
+        "Frequency range": "6.000 MHz to 190.000 MHz",
+        "Supply voltage": "3.3 VDC \u00b15 %, 5.0 VDC \u00b15 %",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency stability": "\u00b10.5 ppm to \u00b15.0 ppm Max.",
+        "Frequency tolerance": "\u00b11.0 ppm Max."
+      },
+      "dimensions": "21.3 \u00d7 11.7 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "sta",
+      "model": "STA",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=108",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 108,
+      "specs": {
+        "Output": "Clipped Sinewave",
+        "Frequency range": "6.000 MHz to 190.000 MHz",
+        "Supply voltage": "3.3 VDC \u00b15 %, 5.0 VDC \u00b15 %",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency stability": "\u00b10.5 ppm to \u00b15.0 ppm Max.",
+        "Frequency tolerance": "\u00b11.0 ppm Max."
+      },
+      "dimensions": "18.3 \u00d7 11.7 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "stc",
+      "model": "STC",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=109",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 109,
+      "specs": {
+        "Output": "Clipped Sinewave",
+        "Frequency range": "6.000 MHz to 190.000 MHz",
+        "Supply voltage": "3.3 VDC \u00b15 %, 5.0 VDC \u00b15 %",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency stability": "\u00b10.5 ppm to \u00b15.0 ppm Max.",
+        "Frequency tolerance": "\u00b11.0 ppm Max."
+      },
+      "dimensions": "20.0 \u00d7 20.0 mm",
+      "frequencySummary": null
+    },
+    {
+      "id": "std",
+      "model": "STD",
+      "datasheetUrl": "/documents/sunny-e-catalog-2026.pdf#page=110",
+      "datasheetKind": "catalog-page",
+      "catalogPage": 110,
+      "specs": {
+        "Output": "Clipped Sinewave",
+        "Frequency range": "6.000 MHz to 190.000 MHz",
+        "Supply voltage": "3.3 VDC \u00b15 %, 5.0 VDC \u00b15 %",
+        "Operating temperature": "-40 to +85 \u2103",
+        "Storage temperature": "-40 to +85 \u2103",
+        "Frequency stability": "\u00b10.5 ppm to \u00b15.0 ppm Max.",
+        "Frequency tolerance": "\u00b11.0 ppm Max."
+      },
+      "dimensions": "18.5 \u00d7 11.7 mm",
+      "frequencySummary": null
+    }
+  ]
+}

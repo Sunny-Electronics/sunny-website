@@ -1,10 +1,12 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ChevronRight, Cpu, RadioReceiver, Activity, Globe2, ShieldCheck, ArrowRight, Factory, TrendingUp, Award, Users, Search, Upload, FileText, ClipboardCheck, Hash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiSamsung, SiLg, SiGarmin } from "react-icons/si";
+import MobileNav from "@/components/MobileNav";
+import Seo, { organizationJsonLd } from "@/components/Seo";
+import siteSeo from "@/data/site-seo.json";
 import sunnyLogo from "@assets/image_1775118121182.png";
-import productsPhoto from "@assets/001_1775118159591.jpg";
 
 const quickActions = [
   {
@@ -28,14 +30,13 @@ const quickActions = [
 ];
 
 export default function Home() {
-  const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const meta = siteSeo.pages["/"];
 
   return (
     <div className="min-h-screen bg-[#f5f5f7] text-foreground flex flex-col font-sans overflow-x-hidden">
+      <Seo title={meta.title} description={meta.description} path="/" jsonLd={organizationJsonLd()} />
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-black/5 bg-white/75 shadow-[0_1px_0_rgba(15,23,42,0.02)] backdrop-blur-2xl">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex flex-row items-center justify-between gap-3 lg:justify-between">
           <div className="flex items-center gap-3 shrink-0">
             <img src={sunnyLogo} width="33" height="25" alt="Sunny Electronics Corp." className="h-10 w-auto" />
             <div className="flex flex-col leading-tight">
@@ -43,8 +44,9 @@ export default function Home() {
               <span className="text-[11px] text-muted-foreground font-medium tracking-wide">KOSPI-listed (KRX: 004770)</span>
             </div>
           </div>
+          <MobileNav extraLinks={[{ href: "/#about", label: "Legacy" }]} />
           <div className="hidden flex-1 lg:block" />
-          <div className="hidden lg:flex items-center gap-7 font-medium text-[13px] text-slate-600">
+          <div className="hidden lg:flex items-center gap-7 font-medium text-[13px] text-slate-700">
             <a href="#about" className="hover:text-slate-950 transition-colors" data-testid="link-legacy">Legacy</a>
             <Link href="/products" className="hover:text-slate-950 transition-colors" data-testid="link-products">Products</Link>
             <Link href="/part-number-generator" className="hover:text-slate-950 transition-colors" data-testid="link-part-number-generator">Part Number Generator</Link>
@@ -57,36 +59,41 @@ export default function Home() {
       </nav>
 
       <section
-        className="relative overflow-hidden border-b border-black/5 pt-40 lg:pt-28"
+        className="relative overflow-visible border-b border-black/5 pt-28 lg:min-h-[min(820px,88vh)] lg:pt-28"
         style={{
-          minHeight: "min(820px, 88vh)",
           background:
             "radial-gradient(circle at 72% 24%, rgba(59, 130, 246, 0.12), transparent 32%), linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%)",
         }}
       >
-        <motion.div
-          className="absolute inset-0 z-0"
-          style={{ y, opacity }}
-        >
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[calc(100%+9rem)]">
+          <picture className="absolute -right-[18%] top-36 h-[420px] w-[420px] opacity-40 sm:-right-[6%] sm:top-28 sm:h-[520px] sm:w-[520px] sm:opacity-50 lg:right-[-12%] lg:top-2 lg:h-[900px] lg:w-[980px] lg:opacity-100 xl:right-[-6%] xl:h-[980px] xl:w-[1100px]">
+            <source srcSet="/images/hero-components.avif" type="image/avif" />
+            <source srcSet="/images/hero-components.webp" type="image/webp" />
+            <img
+              src="/images/hero-components.png"
+              fetchPriority="high"
+              width={1024}
+              height={1024}
+              alt=""
+              className="h-full w-full object-contain object-right object-top"
+              style={{
+                WebkitMaskImage:
+                  "radial-gradient(ellipse at 60% 46%, #000 48%, transparent 76%)",
+                maskImage:
+                  "radial-gradient(ellipse at 60% 46%, #000 48%, transparent 76%)",
+              }}
+            />
+          </picture>
           <div
-            className="absolute inset-0 z-10"
+            className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, #fff 0%, rgba(255,255,255,0.94) 32%, rgba(255,255,255,0.62) 58%, rgba(255,255,255,0.2) 100%)",
+                "linear-gradient(90deg, #f7f8fa 0%, rgba(247,248,250,0.96) 30%, rgba(247,248,250,0.78) 48%, rgba(247,248,250,0.28) 66%, rgba(247,248,250,0) 80%)",
             }}
           />
-          <div className="absolute inset-x-0 bottom-0 z-10 h-44 bg-gradient-to-t from-[#f5f5f7] to-transparent" />
-          <img
-            src={productsPhoto}
-            fetchPriority="high"
-            width="1024"
-            height="1024"
-            alt="Sunny Electronics Corp. crystal units and oscillators"
-            className="absolute inset-y-10 right-[-8%] h-[82%] w-[72%] object-contain object-right opacity-80 mix-blend-multiply saturate-[0.95] lg:right-[-4%]"
-          />
-        </motion.div>
+        </div>
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 flex w-full items-center pb-32">
+        <div className="max-w-7xl mx-auto px-6 relative z-10 flex w-full items-start pb-16 lg:items-center lg:pb-32">
           <div className="max-w-[720px]">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -97,14 +104,14 @@ export default function Home() {
                 <span className="w-2 h-2 rounded-full bg-primary" />
                 Precision Frequency Control Since 1966
               </div>
-              <h1 className="mb-6 max-w-3xl text-5xl font-bold leading-[0.98] tracking-tight text-slate-950 md:text-7xl lg:text-[86px]">
+              <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[0.98] tracking-tight text-slate-950 md:mb-6 md:text-6xl xl:text-[86px]">
                 The Heartbeat of <br/>
                 <span className="text-primary">Global Innovation.</span>
               </h1>
-              <p className="mb-5 max-w-2xl text-xl leading-8 text-slate-600 md:text-2xl md:leading-9">
+              <p className="mb-4 max-w-2xl text-lg leading-7 text-slate-700 md:mb-5 md:text-2xl md:leading-9">
                 Sunny Electronics Corp. engineers world-class crystal oscillators, resonators, and filters -- powering the most demanding technologies across automotive, telecommunications, and consumer electronics for 60 years.
               </p>
-              <p className="mb-9 text-sm font-semibold uppercase tracking-[0.22em] text-primary">
+              <p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-primary md:mb-9">
                 Since 1966 &nbsp;|&nbsp; Korea-Based &nbsp;|&nbsp; Global Supply Network
               </p>
               <div className="flex flex-wrap gap-4">
@@ -164,42 +171,42 @@ export default function Home() {
             <div className="h-px flex-1 bg-border" />
           </div>
           <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16">
-            <div className="flex items-center gap-2.5 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <div className="flex items-center gap-2.5 transition-opacity duration-300">
               <SiLg className="w-8 h-8 text-foreground" />
               <div>
                 <div className="text-base font-display font-bold text-foreground leading-tight">LG</div>
                 <div className="text-[10px] text-muted-foreground tracking-wider uppercase">Electronics</div>
               </div>
             </div>
-            <div className="flex items-center gap-2.5 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <div className="flex items-center gap-2.5 transition-opacity duration-300">
               <SiSamsung className="w-10 h-8 text-foreground" />
               <div>
                 <div className="text-base font-display font-bold text-foreground leading-tight">Samsung</div>
                 <div className="text-[10px] text-muted-foreground tracking-wider uppercase">Electronics</div>
               </div>
             </div>
-            <div className="flex items-center gap-2.5 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <div className="flex items-center gap-2.5 transition-opacity duration-300">
               <SiGarmin className="w-7 h-7 text-foreground" />
               <div>
                 <div className="text-base font-display font-bold text-foreground leading-tight">Garmin</div>
                 <div className="text-[10px] text-muted-foreground tracking-wider uppercase">International</div>
               </div>
             </div>
-            <div className="flex items-center gap-2.5 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <div className="flex items-center gap-2.5 transition-opacity duration-300">
               <Factory className="w-6 h-6 text-foreground" />
               <div>
                 <div className="text-base font-display font-bold text-foreground leading-tight">Foxconn</div>
                 <div className="text-[10px] text-muted-foreground tracking-wider uppercase">Technology</div>
               </div>
             </div>
-            <div className="flex items-center gap-2.5 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <div className="flex items-center gap-2.5 transition-opacity duration-300">
               <Globe2 className="w-6 h-6 text-foreground" />
               <div>
                 <div className="text-base font-display font-bold text-foreground leading-tight">Flex</div>
                 <div className="text-[10px] text-muted-foreground tracking-wider uppercase">Ltd.</div>
               </div>
             </div>
-            <div className="flex items-center gap-2.5 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <div className="flex items-center gap-2.5 transition-opacity duration-300">
               <Cpu className="w-6 h-6 text-foreground" />
               <div>
                 <div className="text-base font-display font-bold text-foreground leading-tight">Jabil</div>
@@ -282,7 +289,11 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="relative aspect-square rounded-2xl overflow-hidden bg-muted"
             >
-              <img src="/lab-rd.png" loading="lazy" width="1408" height="768" alt="Sunny Electronics Corp. R&D Laboratory" className="w-full h-full object-cover" />
+              <picture>
+                <source srcSet="/images/lab-rd.avif" type="image/avif" />
+                <source srcSet="/images/lab-rd.webp" type="image/webp" />
+                <img src="/images/lab-rd.jpg" loading="lazy" width={1400} height={764} alt="Sunny Electronics Corp. R&D Laboratory" className="w-full h-full object-cover" />
+              </picture>
               <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-2xl" />
             </motion.div>
           </div>
@@ -299,7 +310,11 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="relative rounded-2xl overflow-hidden bg-white shadow-lg"
             >
-              <img src={productsPhoto} loading="lazy" width="1024" height="1024" alt="Sunny Electronics Corp. crystal units and crystal oscillator portfolio" className="w-full h-auto" />
+              <picture>
+                <source srcSet="/images/products-photo.avif" type="image/avif" />
+                <source srcSet="/images/products-photo.webp" type="image/webp" />
+                <img src="/images/products-photo.jpg" loading="lazy" width={1024} height={1024} alt="Sunny Electronics Corp. crystal units and crystal oscillator portfolio" className="w-full h-auto" />
+              </picture>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -338,7 +353,15 @@ export default function Home() {
       </section>
 
       <section id="products" className="py-24 md:py-32 bg-slate-950 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/product-resonator.png')] opacity-10 object-cover object-center mix-blend-screen" />
+        <div
+          className="absolute inset-0 opacity-10 object-cover object-center mix-blend-screen"
+          style={{
+            backgroundImage:
+              'image-set(url("/images/product-resonator.avif") type("image/avif"), url("/images/product-resonator.webp") type("image/webp"), url("/images/product-resonator.jpg") type("image/jpeg"))',
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
         <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" />
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -347,7 +370,7 @@ export default function Home() {
               Engineering Excellence
             </div>
             <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">Frequency Control Solutions</h2>
-            <p className="text-xl text-slate-400 max-w-2xl mx-auto">
+            <p className="text-xl text-slate-300 max-w-2xl mx-auto">
               Ultra-stable, highly reliable components engineered for mission-critical applications -- from 5G infrastructure to automotive ADAS systems.
             </p>
           </div>
@@ -391,7 +414,7 @@ export default function Home() {
                   {product.icon}
                 </div>
                 <h3 className="text-2xl font-display font-bold mb-4">{product.title}</h3>
-                <p className="text-slate-400 leading-relaxed mb-4">
+                <p className="text-slate-300 leading-relaxed mb-4">
                   {product.desc}
                 </p>
                 <div className="text-xs font-mono text-primary/80 bg-primary/10 px-3 py-1.5 rounded-md inline-block mb-6">
@@ -424,7 +447,7 @@ export default function Home() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: "Automotive", desc: "AEC-Q200 compliant solutions for ADAS, infotainment, and EV powertrain systems. Partnering with Tier-1 automotive suppliers worldwide." },
+              { title: "Automotive", desc: "AEC-Q200 compliant automotive series are available for ADAS, infotainment, and EV powertrain programs. Partnering with Tier-1 automotive suppliers worldwide." },
               { title: "Telecommunications", desc: "Low phase noise oscillators for 5G base stations, network infrastructure, and fiber optic systems requiring precise timing." },
               { title: "Consumer & IoT", desc: "Ultra-miniature components for wearables, smart home devices, and connected sensors. Trusted by leading consumer brands." },
               { title: "Industrial & Medical", desc: "Ruggedized timing solutions for industrial automation, medical devices, and defense applications requiring extreme reliability." }
@@ -439,7 +462,7 @@ export default function Home() {
               >
                 <div className="relative z-10">
                   <h3 className="text-xl font-bold font-display mb-3 group-hover:text-white transition-colors">{ind.title}</h3>
-                  <p className="text-sm text-muted-foreground group-hover:text-white/80 transition-colors leading-relaxed">{ind.desc}</p>
+                  <p className="text-sm text-muted-foreground group-hover:text-white transition-colors leading-relaxed">{ind.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -476,7 +499,7 @@ export default function Home() {
                 <div className="p-6 bg-background rounded-xl border border-border shadow-sm">
                   <Award className="w-8 h-8 text-primary mb-4" />
                   <h4 className="font-bold mb-2">Certified Quality</h4>
-                  <p className="text-sm text-muted-foreground">ISO 9001, IATF 16949, and AEC-Q200 compliance across all product lines.</p>
+                  <p className="text-sm text-muted-foreground">IATF 16949 and ISO 14001 certified for the design and production of quartz crystals, crystal oscillators and crystal filters. AEC-Q200 compliant automotive series available.</p>
                 </div>
               </div>
             </motion.div>
@@ -535,7 +558,7 @@ export default function Home() {
               RFQ Center
             </div>
             <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">Products, Quotes, and Documents in One Place.</h2>
-            <p className="text-xl text-slate-400 max-w-2xl mx-auto">
+            <p className="text-xl text-slate-300 max-w-2xl mx-auto">
                 Use SunnyKR to review standard products and stock, build part numbers, submit RFQs, and open published datasheets and certificates.
             </p>
           </div>
@@ -554,7 +577,7 @@ export default function Home() {
                 </div>
                 <div>
                   <h3 className="text-xl font-display font-bold">Search Products</h3>
-                  <span className="text-sm text-slate-400">Part number and spec lookup</span>
+                  <span className="text-sm text-slate-300">Part number and spec lookup</span>
                 </div>
               </div>
               <p className="text-sm leading-6 text-slate-300">
@@ -575,7 +598,7 @@ export default function Home() {
                 </div>
                 <div>
                   <h3 className="text-xl font-display font-bold">Request a Quote</h3>
-                  <span className="text-sm text-slate-400">Product and order requirements</span>
+                  <span className="text-sm text-slate-300">Product and order requirements</span>
                 </div>
               </div>
               <p className="text-sm leading-6 text-slate-300">
@@ -596,7 +619,7 @@ export default function Home() {
                 </div>
                 <div>
                    <h3 className="text-xl font-display font-bold">Technical Documents</h3>
-                   <span className="text-sm text-slate-400">Public datasheets and certificates</span>
+                   <span className="text-sm text-slate-300">Public datasheets and certificates</span>
                 </div>
               </div>
               <p className="text-sm leading-6 text-slate-300">
@@ -623,10 +646,10 @@ export default function Home() {
               <img src={sunnyLogo} width="33" height="25" alt="Sunny Electronics Corp." className="h-8 w-auto" />
               <div className="flex flex-col leading-tight">
                 <span className="font-display font-bold tracking-tight">Sunny Electronics Corp.</span>
-                <span className="text-[10px] text-slate-400">KOSPI-listed (KRX: 004770)</span>
+                <span className="text-[10px] text-slate-300">KOSPI-listed (KRX: 004770)</span>
               </div>
             </div>
-            <div className="flex items-center gap-6 text-sm text-slate-400">
+            <div className="flex items-center gap-6 text-sm text-slate-300">
               <a href="#about" className="hover:text-white transition-colors">About</a>
               <Link href="/products" className="hover:text-white transition-colors">Products</Link>
               <Link href="/part-number-generator" className="hover:text-white transition-colors">Part Number Generator</Link>
@@ -635,7 +658,7 @@ export default function Home() {
               <Link href="/request-quote" className="hover:text-white transition-colors">Request Quote</Link>
               <Link href="/legal" className="hover:text-white transition-colors">Legal</Link>
             </div>
-            <div className="text-sm text-slate-400 text-center md:text-right">
+            <div className="text-sm text-slate-300 text-center md:text-right">
               <div>&copy; {new Date().getFullYear()} Sunny Electronics Corp.</div>
               <div className="text-xs mt-1">Established 1966 | Seoul, Korea |{" "}
                 <a href="https://www.sunnykr.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">sunnykr.com</a>

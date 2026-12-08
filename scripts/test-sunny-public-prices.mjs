@@ -11,6 +11,12 @@ const quoteTypesSource = fs.readFileSync(
   new URL("../artifacts/web/src/data/quote-types.ts", import.meta.url),
   "utf8",
 );
+const officialProducts = JSON.parse(
+  fs.readFileSync(
+    new URL("../api/ai/sunny-official-products.json", import.meta.url),
+    "utf8",
+  ),
+).products;
 
 assert.equal(table.schemaVersion, 2);
 assert.equal(table.publishedDate, "2026-08-28");
@@ -78,14 +84,48 @@ for (const family of ["VCXO", "TCXO"]) {
   assert.ok(table.submitForPriceFamilies.includes(family));
 }
 
+function labeled(products) {
+  return products.map((product) =>
+    product.packageType ? `${product.model} — ${product.packageType}` : product.model,
+  );
+}
+
 function optionBlock(typeId) {
   const start = quoteTypesSource.indexOf(`id: "${typeId}"`);
   assert.notEqual(start, -1, `Missing quote type: ${typeId}`);
   const next = quoteTypesSource.indexOf("\n  {\n    id:", start + 1);
   const section = quoteTypesSource.slice(start, next === -1 ? undefined : next);
-  const match = section.match(/options:\s*(?:uniqueOptions\()?\[([\s\S]*?)\]\)?/);
-  assert.ok(match, `Missing primary options for quote type: ${typeId}`);
-  return [...match[1].matchAll(/"([^"]+)"/g)].map((value) => value[1]);
+  const literals = [...section.matchAll(/"([^"\n]+)"/g)]
+    .map((value) => value[1])
+    .filter((value) => /^[A-Z]{1,4}-?\d/.test(value) || value.includes("—"));
+  if (typeId === "ats") {
+    return [
+      ...literals,
+      ...labeled(
+        officialProducts.filter((product) =>
+          /^(ATS|HC-|UM-|CH-)/i.test(product.model),
+        ),
+      ),
+    ];
+  }
+  if (typeId === "smd-crystal") {
+    return [
+      ...labeled(officialProducts.filter((product) => /^SX-/i.test(product.model))),
+      ...literals,
+    ];
+  }
+  if (typeId === "smd-oscillator") {
+    return labeled(
+      officialProducts.filter((product) => product.section === "Crystal Oscillators"),
+    );
+  }
+  if (typeId === "tuning-fork") {
+    return [
+      ...labeled(officialProducts.filter((product) => /^CS-/i.test(product.model))),
+      ...literals,
+    ];
+  }
+  assert.fail(`Missing primary options for quote type: ${typeId}`);
 }
 
 for (const typeId of ["ats", "smd-crystal", "smd-oscillator", "tuning-fork"]) {

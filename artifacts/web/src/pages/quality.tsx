@@ -10,6 +10,9 @@ import {
   Truck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import MobileNav from "@/components/MobileNav";
+import Seo from "@/components/Seo";
+import siteSeo from "@/data/site-seo.json";
 import { Input } from "@/components/ui/input";
 import sunnyLogo from "@assets/image_1775118121182.png";
 
@@ -39,15 +42,18 @@ const qualityBlocks = [
 const documentRoadmap = [
   "Datasheets",
   "RoHS / REACH",
-  "IATF / ISO quality documents",
+  "IATF 16949 and ISO 14001 documents",
   "Reliability reports",
   "Material declarations",
   "Project-specific QA requests",
 ];
 
 export default function Quality() {
+  const meta = siteSeo.pages["/quality"];
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-950 font-sans">
+      <Seo title={meta.title} description={meta.description} path="/quality" />
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 lg:flex-row lg:items-center">
           <Link href="/" className="flex items-center gap-3 shrink-0">
@@ -73,15 +79,18 @@ export default function Quality() {
             </Link>
           </div>
 
-          <Link href="/documents">
-            <Button className="h-12 gap-2">
-              <FileCheck2 className="h-4 w-4" />
-              Open Documents
-            </Button>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/documents">
+              <Button className="h-12 gap-2">
+                <FileCheck2 className="h-4 w-4" />
+                Open Documents
+              </Button>
+            </Link>
+            <MobileNav />
+          </div>
         </div>
 
-        <nav className="mx-auto flex max-w-7xl items-center gap-8 px-5 pb-4 text-sm font-semibold">
+        <nav className="mx-auto hidden max-w-7xl items-center gap-8 px-5 pb-4 text-sm font-semibold lg:flex">
           <Link href="/" className="text-slate-600 hover:text-primary">
             <ArrowLeft className="mr-1 inline h-4 w-4" />
             Home
@@ -147,7 +156,7 @@ export default function Quality() {
         <section className="bg-slate-950 py-12 text-white">
           <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-white/60">
+              <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-200">
                 Security Rule
               </p>
               <h2 className="font-display text-3xl font-bold">Only approved documents are published.</h2>
