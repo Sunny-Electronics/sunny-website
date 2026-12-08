@@ -3,6 +3,10 @@ import { Link } from "wouter";
 import { ArrowLeft, PackageSearch, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import MobileNav from "@/components/MobileNav";
+import Seo from "@/components/Seo";
+import { officialProducts, quoteHrefForProduct, quoteTypeForProduct } from "@/data/official-products";
+import siteSeo from "@/data/site-seo.json";
 import sunnyLogo from "@assets/image_1775118121182.png";
 
 type PublicStockRow = {
@@ -10,6 +14,30 @@ type PublicStockRow = {
   partNumber: string;
   quantity: number;
 };
+
+function stockQuoteHref(row: PublicStockRow) {
+  const parsed = row.partNumber.match(/^(.+?)\s+([0-9.]+)\s*(MHz|kHz)\s*$/i);
+  const model = parsed?.[1]?.trim() || row.partNumber;
+  const frequency = parsed ? `${parsed[2]} ${parsed[3]}` : "";
+  const extras = { frequency, stockNumber: row.stockNumber };
+  const exact = officialProducts.filter(
+    (product) => product.model.toLowerCase() === model.toLowerCase(),
+  );
+  if (exact.length === 1) return quoteHrefForProduct(exact[0], extras);
+
+  const sameFamily = officialProducts.filter((product) =>
+    product.model.toLowerCase().startsWith(model.toLowerCase()),
+  );
+  const typeId = sameFamily.length
+    ? quoteTypeForProduct(sameFamily[0])
+    : /^CS-/i.test(model)
+      ? "tuning-fork"
+      : "other";
+  const params = new URLSearchParams({ partNumber: model });
+  if (frequency) params.set("frequency", frequency);
+  if (row.stockNumber) params.set("stockNumber", row.stockNumber);
+  return `/quote/${typeId}?${params.toString()}`;
+}
 
 const publicStock: PublicStockRow[] = [
   { stockNumber: "SR12130J6-32.0000", partNumber: "SX-21 32.0000 MHz", quantity: 286000 },
@@ -30,8 +58,11 @@ export default function Stock() {
     );
   }, [query]);
 
+  const meta = siteSeo.pages["/stock"];
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-950 font-sans">
+      <Seo title={meta.title} description={meta.description} path="/stock" />
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 lg:flex-row lg:items-center">
           <Link href="/" className="flex shrink-0 items-center gap-3">
@@ -54,14 +85,17 @@ export default function Stock() {
               <Search className="h-5 w-5" />
             </div>
           </div>
-          <Link href="/request-quote">
-            <Button className="h-11 gap-2" data-testid="button-stock-request-quote">
-              <PackageSearch className="h-4 w-4" />
-              Request Quote
-            </Button>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/quote">
+              <Button className="h-11 gap-2" data-testid="button-stock-request-quote">
+                <PackageSearch className="h-4 w-4" />
+                Request Quote
+              </Button>
+            </Link>
+            <MobileNav />
+          </div>
         </div>
-        <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-6 px-5 pb-4 text-sm font-semibold">
+        <nav className="mx-auto hidden max-w-6xl flex-wrap items-center gap-6 px-5 pb-4 text-sm font-semibold lg:flex">
           <Link href="/" className="text-slate-600 hover:text-primary">
             <ArrowLeft className="mr-1 inline h-4 w-4" />
             Home
@@ -100,14 +134,14 @@ export default function Stock() {
                   <td className="px-5 py-5 text-right text-sm font-bold">{row.quantity.toLocaleString()}</td>
                   <td className="px-5 py-5 text-right">
                     <Button variant="outline" size="sm" asChild>
-                      <Link href={`/request-quote?spbn=${encodeURIComponent(row.stockNumber)}`}>Request Quote</Link>
+                      <Link href={stockQuoteHref(row)}>Request Quote</Link>
                     </Button>
                   </td>
                 </tr>
               ))}
               {visibleRows.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="px-5 py-10 text-center text-sm text-slate-500">
+                  <td colSpan={4} className="px-5 py-10 text-center text-sm text-slate-700">
                     No matching public stock number or part number.
                   </td>
                 </tr>

@@ -10,6 +10,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import MobileNav from "@/components/MobileNav";
+import Seo from "@/components/Seo";
+import siteSeo from "@/data/site-seo.json";
 import sunnyLogo from "@assets/image_1775118121182.png";
 
 const documents = [
@@ -19,9 +22,9 @@ const documents = [
     category: "QA / QC",
     description: "Sunny Electronics ISO 14001 environmental management certificate.",
     href: "/documents/sunny-iso-14001-2025-2028.pdf",
-    fileName: "(Sunny Electronics) ISO 14001 Certificate_280908.pdf",
-    registeredDate: "2026/04/28",
-    keywords: "iso 14001 certificate environment environmental 2025 2028 qa qc 280908 2026/04/28 public download",
+    fileName: "EAC-0458801",
+    registeredDate: "Registered 2025-09-09 · Expires 2028-09-08",
+    keywords: "iso 14001 certificate environment environmental 2025 2028 registration 2025-09-09 expiration 2028-09-08 revision 2025-08-22 qa qc public download",
   },
   {
     title: "IATF 16949 Certificate",
@@ -29,9 +32,9 @@ const documents = [
     category: "QA / QC",
     description: "Sunny Electronics IATF 16949 certificate.",
     href: "/documents/sunny-iatf-16949-certificate.pdf",
-    fileName: "(Sunny Electronics) IATF 16949 Certificate_270716.pdf",
-    registeredDate: "2026/04/28",
-    keywords: "iatf 16949 certificate automotive quality qa qc 270716 2026/04/28 public download",
+    fileName: "IATF 0531213",
+    registeredDate: "Registered 2024-07-17 · Expires 2027-07-16",
+    keywords: "iatf 16949 certificate automotive quality qa qc 0531213 registration 2024-07-17 expiration 2027-07-16 public download",
   },
   {
     title: "SX-1 Spec Sheet",
@@ -63,6 +66,16 @@ const documents = [
     registeredDate: "",
     keywords: "ats ats series spec sheet oscillator datasheet",
   },
+  {
+    title: "Sunny E-Catalog 2026",
+    type: "Catalog",
+    category: "Frequency Control",
+    description: "Sunny Electronics 2026 frequency-control e-catalog used for public product specifications.",
+    href: "/documents/sunny-e-catalog-2026.pdf",
+    fileName: "sunny-e-catalog-2026.pdf",
+    registeredDate: "",
+    keywords: "e-catalog 2026 catalog crystal oscillator tcxo vcxo datasheet",
+  },
 ];
 
 export default function Documents() {
@@ -92,8 +105,11 @@ export default function Documents() {
     });
   }, [query]);
 
+  const meta = siteSeo.pages["/documents"];
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-950 font-sans">
+      <Seo title={meta.title} description={meta.description} path="/documents" />
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 lg:flex-row lg:items-center">
           <Link href="/" className="flex items-center gap-3 shrink-0">
@@ -117,12 +133,15 @@ export default function Documents() {
             </div>
           </div>
 
-          <Link href="/request-quote">
-            <Button className="h-12">Request Quote</Button>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/quote">
+              <Button className="h-12">Request Quote</Button>
+            </Link>
+            <MobileNav />
+          </div>
         </div>
 
-        <nav className="mx-auto flex max-w-7xl items-center gap-8 px-5 pb-4 text-sm font-semibold">
+        <nav className="mx-auto hidden max-w-7xl items-center gap-8 px-5 pb-4 text-sm font-semibold lg:flex">
           <Link href="/" className="text-slate-600 hover:text-primary">
             <ArrowLeft className="mr-1 inline h-4 w-4" />
             Home
@@ -144,8 +163,7 @@ export default function Documents() {
                 Search Sunny certificates and spec sheets.
               </h1>
               <p className="max-w-3xl text-base leading-7 text-slate-600">
-                Approved vendors can quickly find standard yearly certificates, datasheets,
-                and product specification sheets. More documents will be added as SunnyKR grows.
+                Approved vendors can find the public certificates, spec sheets, and the 2026 e-catalog.
               </p>
             </div>
             <div className="border border-slate-200 bg-white p-5 shadow-sm">
@@ -194,8 +212,8 @@ export default function Documents() {
                     <h3 className="font-display text-xl font-bold">{document.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{document.description}</p>
                     {"registeredDate" in document && document.registeredDate ? (
-                      <p className="mt-2 text-xs font-semibold text-slate-500">
-                        Registered {document.registeredDate} · {document.fileName}
+                      <p className="mt-2 text-xs font-semibold text-slate-700">
+                        {document.registeredDate} · {document.fileName}
                       </p>
                     ) : null}
                   </div>

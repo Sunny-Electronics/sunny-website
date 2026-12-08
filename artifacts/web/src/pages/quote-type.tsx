@@ -10,16 +10,33 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { getQuoteType, type QuoteFieldDef } from "@/data/quote-types";
+import { getQuoteType, matchQuoteOption, type QuoteFieldDef } from "@/data/quote-types";
 import {
   publicQuotePriceDisclaimer,
   resolvePublicQuoteDecision,
   resolvePublicQuotePrice,
 } from "@/data/public-quote-price";
 import sunnyPublicCatalog from "@/data/sunny-obsidian-public.json";
+import MobileNav from "@/components/MobileNav";
+import Seo from "@/components/Seo";
+import siteSeo from "@/data/site-seo.json";
 import sunnyLogo from "@assets/image_1775118121182.png";
 
 const FALLBACK_SALES_EMAIL = "web@sunnykr.com";
+const CURRENCIES = ["USD", "KRW", "EUR", "JPY", "CNY"] as const;
+
+function readQuoteQuery() {
+  if (typeof window === "undefined") {
+    return { partNumber: "", frequency: "", stockNumber: "", reference: "" };
+  }
+  const params = new URLSearchParams(window.location.search);
+  return {
+    partNumber: (params.get("partNumber") || "").replace(/[<>]/g, "").trim().slice(0, 80),
+    frequency: (params.get("frequency") || "").replace(/[^a-z0-9.\s]/gi, "").trim().slice(0, 40),
+    stockNumber: (params.get("stockNumber") || "").replace(/[^a-z0-9._+\-]/gi, "").trim().slice(0, 40),
+    reference: (params.get("reference") || "").replace(/[<>]/g, "").trim().slice(0, 80),
+  };
+}
 
 type SubmitState = "idle" | "sending" | "sent" | "error";
 
@@ -47,33 +64,59 @@ function FieldLabel({ field }: { field: QuoteFieldDef }) {
 
 export default function QuoteType({ typeId }: { typeId: string }) {
   const quoteType = getQuoteType(typeId);
-  const publicCatalogPart = useMemo(() => {
-    if (typeof window === "undefined") return "";
-    const candidate = (
-      new URLSearchParams(window.location.search).get("partNumber") || ""
-    )
-      .replace(/[^a-z0-9._/+\-]/gi, "")
-      .slice(0, 80);
-    return sunnyPublicCatalog.models.some((model) => model.model === candidate)
-      ? candidate
-      : "";
-  }, []);
+  const quoteQuery = useMemo(() => readQuoteQuery(), []);
+  const publicCatalogPart = sunnyPublicCatalog.models.some(
+    (model) => model.model === quoteQuery.partNumber,
+  )
+    ? quoteQuery.partNumber
+    : "";
 
   const [specValues, setSpecValues] = useState<Record<string, string>>(() => {
     if (!quoteType) return {};
     const values = buildInitialValues(quoteType.fields);
+    let matched = false;
+    const modelField = quoteType.fields.find(
+      (field) => field.type === "select" && /package|series/i.test(field.name),
+    );
+    if (modelField && quoteQuery.partNumber) {
+      const match = matchQuoteOption(modelField.options, quoteQuery.partNumber);
+      if (match) {
+        values[modelField.name] = match;
+        matched = true;
+      } else if (modelField.options?.includes("Not sure")) {
+        values[modelField.name] = "Not sure";
+      }
+    }
+    if (quoteQuery.frequency) {
+      const frequencyField = quoteType.fields.find((field) => field.name === "frequency");
+      if (frequencyField) {
+        const wantsMegahertz = /mhz/i.test(frequencyField.label);
+        values.frequency = wantsMegahertz
+          ? quoteQuery.frequency.replace(/\s*(mhz|khz)\s*/i, "").trim()
+          : quoteQuery.frequency;
+      }
+    }
     if (publicCatalogPart && quoteType.id === "other") {
       values.description = `Sunny public catalog model ${publicCatalogPart}. Please confirm the required frequency, package, specifications, and EAU (Expected Annual Usage).`;
+    } else if (!matched && quoteQuery.partNumber && quoteType.id === "other") {
+      values.description = `Requested model ${quoteQuery.partNumber}. Please confirm the required frequency, package, specifications, and EAU (Expected Annual Usage).`;
     }
     return values;
   });
   const [quantity, setQuantity] = useState("");
+  const [orderQuantity, setOrderQuantity] = useState("");
+  const [targetPrice, setTargetPrice] = useState("");
+  const [currency, setCurrency] = useState<(typeof CURRENCIES)[number]>("USD");
   const [targetDate, setTargetDate] = useState("");
-  const [notes, setNotes] = useState(
-    publicCatalogPart
-      ? `Selected from Sunny's verified public catalog: ${publicCatalogPart}`
-      : "",
-  );
+  const [notes, setNotes] = useState(() => {
+    const lines = [
+      publicCatalogPart ? `Selected from Sunny's verified public catalog: ${publicCatalogPart}` : "",
+      quoteQuery.stockNumber ? `Public stock number: ${quoteQuery.stockNumber}` : "",
+      quoteQuery.partNumber && !publicCatalogPart ? `Requested model: ${quoteQuery.partNumber}` : "",
+      quoteQuery.reference ? `Part number reference: ${quoteQuery.reference}` : "",
+    ].filter(Boolean);
+    return lines.join("\n");
+  });
   const [contactName, setContactName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
@@ -87,13 +130,20 @@ export default function QuoteType({ typeId }: { typeId: string }) {
     if (!quoteType) {
       return [];
     }
-    return quoteType.fields
+    const rows = quoteType.fields
       .map((field) => ({
         label: field.label,
         value: specValues[field.name]?.trim() ?? "",
       }))
       .filter((spec) => spec.value !== "");
-  }, [quoteType, specValues]);
+    if (orderQuantity.trim()) {
+      rows.push({ label: "Order quantity", value: orderQuantity.trim() });
+    }
+    if (targetPrice.trim()) {
+      rows.push({ label: "Target price", value: `${targetPrice.trim()} ${currency}` });
+    }
+    return rows;
+  }, [currency, orderQuantity, quoteType, specValues, targetPrice]);
 
   const publicQuotePrice = useMemo(
     () =>
@@ -126,12 +176,21 @@ export default function QuoteType({ typeId }: { typeId: string }) {
   }
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const positiveNumber = (value: string) => {
+    if (!value.trim()) return true;
+    const normalized = value.replace(/,/g, "").trim();
+    return /^\d+(\.\d+)?$/.test(normalized) && Number(normalized) > 0;
+  };
+  const orderQuantityValid = positiveNumber(orderQuantity);
+  const targetPriceValid = positiveNumber(targetPrice);
   const requiredSpecsFilled = quoteType.fields
     .filter((field) => field.required)
     .every((field) => (specValues[field.name] ?? "").trim() !== "");
   const formValid =
     requiredSpecsFilled &&
     quantity.trim() !== "" &&
+    orderQuantityValid &&
+    targetPriceValid &&
     contactName.trim() !== "" &&
     emailValid;
 
@@ -161,6 +220,8 @@ export default function QuoteType({ typeId }: { typeId: string }) {
     if (!formValid) {
       const allTouched: Record<string, boolean> = {
         quantity: true,
+        orderQuantity: true,
+        targetPrice: true,
         contactName: true,
         email: true,
       };
@@ -272,9 +333,15 @@ export default function QuoteType({ typeId }: { typeId: string }) {
   };
 
   const Icon = quoteType.icon;
+  const quoteMeta = siteSeo.quoteTypes[quoteType.id as keyof typeof siteSeo.quoteTypes];
 
   return (
     <div className="min-h-screen bg-slate-50 text-foreground font-sans">
+      <Seo
+        title={quoteMeta?.title || `${quoteType.name} Quote | Sunny Electronics Corp.`}
+        description={quoteMeta?.description || quoteType.tagline}
+        path={`/quote/${quoteType.id}`}
+      />
       <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <Link
@@ -291,14 +358,17 @@ export default function QuoteType({ typeId }: { typeId: string }) {
               Sunny Electronics Corp.
             </span>
           </Link>
-          <Link
-            href="/quote"
-            className="flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            data-testid="link-quote-type-back"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            All product types
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/quote"
+              className="hidden items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-foreground sm:flex"
+              data-testid="link-quote-type-back"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              All product types
+            </Link>
+            <MobileNav />
+          </div>
         </div>
       </nav>
 
@@ -397,6 +467,70 @@ export default function QuoteType({ typeId }: { typeId: string }) {
                     {showError("quantity") && quantity.trim() === "" && (
                       <p className="text-xs text-destructive">
                         Expected annual usage is required.
+                      </p>
+                    )}
+                  </div>
+                  <div className="grid gap-1.5">
+                    <label htmlFor="field-order-quantity" className="text-sm font-medium">
+                      Order quantity
+                    </label>
+                    <Input
+                      id="field-order-quantity"
+                      value={orderQuantity}
+                      onChange={(event) => setOrderQuantity(event.target.value)}
+                      onBlur={() =>
+                        setTouched((prev) => ({ ...prev, orderQuantity: true }))
+                      }
+                      inputMode="numeric"
+                      placeholder="e.g. 10,000 pcs this order"
+                      aria-invalid={showError("orderQuantity") && !orderQuantityValid}
+                      data-testid="input-quote-order-quantity"
+                    />
+                    {showError("orderQuantity") && !orderQuantityValid && (
+                      <p className="text-xs text-destructive">
+                        Order quantity must be a number greater than zero.
+                      </p>
+                    )}
+                  </div>
+                  <div className="grid gap-1.5">
+                    <label htmlFor="field-target-price" className="text-sm font-medium">
+                      Target price
+                    </label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="field-target-price"
+                        inputMode="decimal"
+                        value={targetPrice}
+                        onChange={(event) => setTargetPrice(event.target.value)}
+                        onBlur={() =>
+                          setTouched((prev) => ({ ...prev, targetPrice: true }))
+                        }
+                        placeholder="Optional, per unit"
+                        aria-invalid={showError("targetPrice") && !targetPriceValid}
+                        data-testid="input-quote-target-price"
+                      />
+                      <label className="sr-only" htmlFor="field-target-currency">
+                        Target price currency
+                      </label>
+                      <select
+                        id="field-target-currency"
+                        value={currency}
+                        onChange={(event) =>
+                          setCurrency(event.target.value as (typeof CURRENCIES)[number])
+                        }
+                        className="h-9 border border-input bg-background px-2 text-sm"
+                        data-testid="select-quote-currency"
+                      >
+                        {CURRENCIES.map((code) => (
+                          <option key={code} value={code}>
+                            {code}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    {showError("targetPrice") && !targetPriceValid && (
+                      <p className="text-xs text-destructive">
+                        Target price must be a number greater than zero.
                       </p>
                     )}
                   </div>

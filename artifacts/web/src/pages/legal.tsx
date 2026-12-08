@@ -9,6 +9,9 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import MobileNav from "@/components/MobileNav";
+import Seo from "@/components/Seo";
+import siteSeo from "@/data/site-seo.json";
 import sunnyLogo from "@assets/image_1775118121182.png";
 
 const lastUpdated = "August 28, 2026";
@@ -77,8 +80,11 @@ const sections = [
 ];
 
 export default function Legal() {
+  const meta = siteSeo.pages["/legal"];
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-950 font-sans">
+      <Seo title={meta.title} description={meta.description} path="/legal" />
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 lg:flex-row lg:items-center lg:justify-between">
           <Link href="/" className="flex items-center gap-3 shrink-0">
@@ -90,15 +96,16 @@ export default function Legal() {
           </Link>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/">
+            <Link href="/" className="hidden lg:inline-flex">
               <Button variant="outline" className="h-11 gap-2 bg-white">
                 <ArrowLeft className="h-4 w-4" />
                 Home
               </Button>
             </Link>
-            <Link href="/request-quote">
+            <Link href="/quote">
               <Button className="h-11">Request Quote</Button>
             </Link>
+            <MobileNav />
           </div>
         </div>
       </header>

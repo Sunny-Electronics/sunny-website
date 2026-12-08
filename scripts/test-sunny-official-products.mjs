@@ -32,10 +32,16 @@ for (const product of catalog.products) {
   assert.ok(product.model);
   assert.ok(product.deviceType);
   assert.ok(product.datasheetName.toLowerCase().endsWith(".pdf"));
-  assert.match(
-    product.datasheetUrl,
-    /^http:\/\/(?:www\.)?sunny\.co\.kr\/html\/goods_download\.php\?/,
+  assert.match(product.datasheetUrl, /^\/documents\/.+\.pdf(?:#page=\d+)?$/);
+  const datasheetFile = product.datasheetUrl.split("#")[0];
+  const datasheetPath = path.join(
+    repositoryRoot,
+    "artifacts",
+    "web",
+    "public",
+    datasheetFile.replace(/^\//, ""),
   );
+  assert.ok(fs.existsSync(datasheetPath), `Missing datasheet ${datasheetFile}`);
   assert.doesNotMatch(
     `${product.model} ${product.section} ${product.deviceType}`,
     /MEMS|Filter/i,
@@ -53,5 +59,5 @@ for (const product of catalog.products) {
 }
 
 console.log(
-  `Sunny official product catalog passed: ${catalog.products.length} models, 4 sections, 96 datasheets.`,
+  `Sunny official product catalog passed: ${catalog.products.length} models, 4 sections, local datasheets.`,
 );

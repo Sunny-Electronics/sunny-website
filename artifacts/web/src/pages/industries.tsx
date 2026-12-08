@@ -12,6 +12,9 @@ import {
   Smartphone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import MobileNav from "@/components/MobileNav";
+import Seo from "@/components/Seo";
+import siteSeo from "@/data/site-seo.json";
 import { Input } from "@/components/ui/input";
 import sunnyLogo from "@assets/image_1775118121182.png";
 
@@ -55,8 +58,11 @@ const industries = [
 ];
 
 export default function Industries() {
+  const meta = siteSeo.pages["/industries"];
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-950 font-sans">
+      <Seo title={meta.title} description={meta.description} path="/industries" />
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 lg:flex-row lg:items-center">
           <Link href="/" className="flex items-center gap-3 shrink-0">
@@ -82,12 +88,15 @@ export default function Industries() {
             </Link>
           </div>
 
-          <Link href="/request-quote">
-            <Button className="h-12">Request Quote</Button>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/quote">
+              <Button className="h-12">Request Quote</Button>
+            </Link>
+            <MobileNav />
+          </div>
         </div>
 
-        <nav className="mx-auto flex max-w-7xl items-center gap-8 px-5 pb-4 text-sm font-semibold">
+        <nav className="mx-auto hidden max-w-7xl items-center gap-8 px-5 pb-4 text-sm font-semibold lg:flex">
           <Link href="/" className="text-slate-600 hover:text-primary">
             <ArrowLeft className="mr-1 inline h-4 w-4" />
             Home
@@ -137,7 +146,7 @@ export default function Industries() {
         <section className="bg-slate-950 py-12 text-white">
           <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-white/60">
+              <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-200">
                 Next Step
               </p>
               <h2 className="font-display text-3xl font-bold">Match your application to Sunny products.</h2>

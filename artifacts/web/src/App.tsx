@@ -11,6 +11,7 @@ const Documents = lazy(() => import("@/pages/documents"));
 const Industries = lazy(() => import("@/pages/industries"));
 const Legal = lazy(() => import("@/pages/legal"));
 const Products = lazy(() => import("@/pages/products"));
+const ProductDetail = lazy(() => import("@/pages/product-detail"));
 const Quality = lazy(() => import("@/pages/quality"));
 const PartNumberGenerator = lazy(() => import("@/pages/part-number-generator"));
 const Quote = lazy(() => import("@/pages/quote"));
@@ -27,6 +28,9 @@ function Router() {
       <Route path="/industries" component={Industries} />
       <Route path="/legal" component={Legal} />
       <Route path="/products" component={Products} />
+      <Route path="/products/:productId">
+        {(params) => <ProductDetail productId={params.productId} />}
+      </Route>
       <Route path="/part-number-generator" component={PartNumberGenerator} />
       <Route path="/quality" component={Quality} />
       <Route path="/quote" component={Quote} />
@@ -34,7 +38,10 @@ function Router() {
         {(params) => <QuoteType typeId={params.typeId} />}
       </Route>
       <Route path="/request-quote">
-        <Redirect to="/quote" replace />
+        {() => {
+          const search = typeof window === "undefined" ? "" : window.location.search;
+          return <Redirect to={`/quote${search}`} replace />;
+        }}
       </Route>
       <Route path="/stock" component={Stock} />
       <Route component={NotFound} />
@@ -46,13 +53,17 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Suspense fallback={<p className="p-6" role="status">Loading page...</p>}>
-            <Router />
-          </Suspense>
-        </WouterRouter>
+        <div className="flex h-dvh flex-col">
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <Suspense fallback={<p className="p-6" role="status">Loading page...</p>}>
+                <Router />
+              </Suspense>
+            </div>
+          </WouterRouter>
+          <SunnyChatButton />
+        </div>
         <Toaster />
-        <SunnyChatButton />
       </TooltipProvider>
     </QueryClientProvider>
   );

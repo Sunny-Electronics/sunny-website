@@ -19,6 +19,9 @@ import {
   Waves,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import MobileNav from "@/components/MobileNav";
+import Seo from "@/components/Seo";
+import siteSeo from "@/data/site-seo.json";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import sunnyLogo from "@assets/image_1775118121182.png";
@@ -231,17 +234,29 @@ export default function PartNumberGenerator() {
   };
 
   const addToRfq = () => {
-    const params = new URLSearchParams({
-      partNumber: catalogPartNumber,
-      type: state.type,
-      frequency: state.frequency,
-      clv: state.electrical,
+    const typeId =
+      state.group === "khz"
+        ? "tuning-fork"
+        : state.group === "oscillator" || state.type.startsWith("SLO")
+          ? "smd-oscillator"
+          : state.type.startsWith("SV")
+            ? "vcxo"
+            : /^(ATS|HC-)/i.test(state.type)
+              ? "ats"
+              : "smd-crystal";
+    const quoteParams = new URLSearchParams({
+      partNumber: state.type,
+      frequency: state.group === "khz" ? "32.768 kHz" : state.frequency,
+      reference: catalogPartNumber,
     });
-    window.location.href = `/request-quote?${params.toString()}`;
+    window.location.href = `/quote/${typeId}?${quoteParams.toString()}`;
   };
+
+  const meta = siteSeo.pages["/part-number-generator"];
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-950 font-sans">
+      <Seo title={meta.title} description={meta.description} path="/part-number-generator" />
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 lg:flex-row lg:items-center">
           <Link href="/" className="flex items-center gap-3 shrink-0">
@@ -271,13 +286,16 @@ export default function PartNumberGenerator() {
             </button>
           </div>
 
-          <Button className="h-12 gap-2" onClick={addToRfq} data-testid="button-add-rfq-header">
-            <Plus className="h-4 w-4" />
-            Add to RFQ
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button className="h-12 gap-2" onClick={addToRfq} data-testid="button-add-rfq-header">
+              <Plus className="h-4 w-4" />
+              Add to RFQ
+            </Button>
+            <MobileNav />
+          </div>
         </div>
 
-        <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-6 px-5 pb-4 text-sm font-semibold">
+        <nav className="mx-auto hidden max-w-7xl flex-wrap items-center gap-6 px-5 pb-4 text-sm font-semibold lg:flex">
           <Link href="/" className="text-slate-600 hover:text-primary">
             <ArrowLeft className="mr-1 inline h-4 w-4" />
             Home
@@ -525,11 +543,11 @@ export default function PartNumberGenerator() {
                 <FileText className="h-4 w-4" />
                 E-Catalog Formats
               </div>
-              <h2 className="font-display text-3xl font-bold">Other Sunny part-number builders to add next</h2>
+              <h2 className="font-display text-3xl font-bold">E-catalog part-number formats</h2>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-                The E-CATALOG defines separate formats for tuning fork, XO, VCXO, TCXO,
-                and thermistor-crystal families. These are listed here as public-safe
-                build patterns for the next generator modes.
+                The e-catalog publishes separate part-number formats for tuning fork, XO, VCXO, TCXO,
+                and thermistor-crystal families. The generator above covers the crystal format.
+                Use these patterns as references and confirm the final part number with Sunny.
               </p>
             </div>
 

@@ -8,7 +8,7 @@ import {
   Waves,
   type LucideIcon,
 } from "lucide-react";
-import { productsForSection } from "@/data/official-products";
+import { productsForSection, type OfficialProduct } from "@/data/official-products";
 
 export type QuoteFieldDef = {
   name: string;
@@ -64,22 +64,58 @@ const toleranceOptions = [
 
 const supplyVoltageOptions = ["1.8 V", "2.5 V", "3.3 V", "5.0 V"];
 
-const uniqueOptions = (...groups: string[][]) => [
-  ...new Set(groups.flat().filter(Boolean)),
-];
+const optionHead = (value: string) => value.split("—")[0].trim();
 
-const officialCrystalModels = productsForSection("Crystal Units").map(
-  (product) => product.model,
-);
-const officialOscillatorModels = productsForSection("Crystal Oscillators").map(
-  (product) => product.model,
-);
-const officialVcxoModels = productsForSection("VCXO").map(
-  (product) => product.model,
-);
-const officialTcxoModels = productsForSection("TCXO & VCTCXO").map(
-  (product) => product.model,
-);
+const optionKey = (value: string) =>
+  optionHead(value)
+    .split(/[\s(]/)[0]
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "");
+
+const fullKey = (value: string) => value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+const labeledModel = (model: string, packageType: string) =>
+  packageType ? `${model} — ${packageType}` : model;
+
+function mergeOptions(preferred: string[], extras: string[] = []) {
+  const officialKeys = new Set(preferred.map((option) => optionKey(option)));
+  const options = [...preferred];
+  const seen = new Set(options);
+  for (const extra of extras) {
+    const headKey = optionKey(extra);
+    if (officialKeys.has(headKey)) continue;
+    const bareCode = !/\s/.test(optionHead(extra));
+    if (
+      bareCode &&
+      [...officialKeys].some((key) => key.startsWith(headKey) && key.length > headKey.length)
+    ) {
+      continue;
+    }
+    if (seen.has(extra)) continue;
+    seen.add(extra);
+    options.push(extra);
+  }
+  if (!options.includes("Not sure")) options.push("Not sure");
+  return options;
+}
+
+export function matchQuoteOption(options: string[] | undefined, requested: string) {
+  if (!options?.length || !requested.trim()) return "";
+  const wanted = fullKey(optionHead(requested));
+  const exact = options.filter((option) => fullKey(optionHead(option)) === wanted);
+  if (exact.length === 1) return exact[0];
+  const tokens = options.filter((option) => optionKey(option) === optionKey(requested));
+  if (tokens.length === 1) return tokens[0];
+  return tokens.find((option) => /series/i.test(optionHead(option))) ?? "";
+}
+
+const labelProducts = (products: OfficialProduct[]) =>
+  products.map((product) => labeledModel(product.model, product.packageType));
+
+const officialCrystalModels = labelProducts(productsForSection("Crystal Units"));
+const officialOscillatorModels = labelProducts(productsForSection("Crystal Oscillators"));
+const officialVcxoModels = labelProducts(productsForSection("VCXO"));
+const officialTcxoModels = labelProducts(productsForSection("TCXO & VCTCXO"));
 
 export const quoteTypes: QuoteTypeDef[] = [
   {
@@ -93,18 +129,17 @@ export const quoteTypes: QuoteTypeDef[] = [
         name: "package",
         label: "Package",
         type: "select",
-        options: [
-          "ATS-49/U — 13 mm Bulk Packing",
-          "ATS-49/U — 16 mm Taping T&R",
-          "ATS-49/U — 16 mm Insulator-Bulk",
-          "ATS-49/U — 16 mm Insulator-Taping T&R",
-          "ATS-25/U",
-          "HC-49/U",
-          ...officialCrystalModels.filter((model) =>
-            /^(ATS|HC-|UM-|CH-)/i.test(model),
-          ),
-          "Not sure",
-        ],
+        options: mergeOptions(
+          [
+            "ATS-49/U — 13 mm Bulk Packing",
+            "ATS-49/U — 16 mm Taping T&R",
+            "ATS-49/U — 16 mm Insulator-Bulk",
+            "ATS-49/U — 16 mm Insulator-Taping T&R",
+            "ATS-25/U",
+            "HC-49/U",
+          ],
+          officialCrystalModels.filter((model) => /^(ATS|HC-|UM-|CH-)/i.test(model)),
+        ),
       },
       {
         name: "frequency",
@@ -147,24 +182,11 @@ export const quoteTypes: QuoteTypeDef[] = [
         name: "package",
         label: "Package / size",
         type: "select",
-        options: uniqueOptions([
-          "SX-16 (1.6 x 1.2 mm)",
-          "SX-21 (2.0 x 1.6 mm)",
-          "SX-22 (2.5 x 2.0 mm)",
-          "SX-32 (3.2 x 2.5 mm)",
-          "SX-8 (5.0 x 3.2 mm)",
-          "SX-7 (7.0 x 5.0 mm)",
-          "SX-1 (ATS SMD)",
-          "SX-3 (low profile ATS SMD)",
-          "SX-3L1 (ATS SMD)",
-          "SX-A21 automotive (2.0 x 1.6 mm)",
-          "SX-A22 automotive (2.5 x 2.0 mm)",
-          "SX-A32 automotive (3.2 x 2.5 mm)",
-          "SX-A8 automotive (5.0 x 3.2 mm)",
-          ...officialCrystalModels.filter((model) => /^SX-/i.test(model)),
-          "Not sure",
-        ]),
-        defaultValue: "SX-32 (3.2 x 2.5 mm)",
+        options: mergeOptions(
+          officialCrystalModels.filter((model) => /^SX-/i.test(model)),
+          ["SX-3L1 (ATS SMD)", "SX-A22 automotive (2.5 x 2.0 mm)"],
+        ),
+        defaultValue: officialCrystalModels.find((model) => model.startsWith("SX-32")) ?? "SX-32",
       },
       {
         name: "frequency",
@@ -214,18 +236,8 @@ export const quoteTypes: QuoteTypeDef[] = [
         name: "series",
         label: "Series",
         type: "select",
-        options: uniqueOptions([
-          "SCO-02",
-          "SCO-06",
-          "SCO-10",
-          "SCO-21",
-          "SCO-22",
-          "SCO-32",
-          "SCO-53",
-          ...officialOscillatorModels,
-          "Not sure",
-        ]),
-        defaultValue: "SCO-32",
+        options: mergeOptions(officialOscillatorModels),
+        defaultValue: officialOscillatorModels.find((model) => model.startsWith("SCO-32 Series")) ?? officialOscillatorModels[0],
       },
       {
         name: "frequency",
@@ -268,7 +280,7 @@ export const quoteTypes: QuoteTypeDef[] = [
         name: "series",
         label: "Series / package",
         type: "select",
-        options: [...officialVcxoModels, "Not sure"],
+        options: mergeOptions(officialVcxoModels),
         defaultValue: officialVcxoModels[0],
       },
       {
@@ -326,7 +338,7 @@ export const quoteTypes: QuoteTypeDef[] = [
         name: "series",
         label: "Series / package",
         type: "select",
-        options: [...officialTcxoModels, "Not sure"],
+        options: mergeOptions(officialTcxoModels),
         defaultValue: officialTcxoModels[0],
       },
       {
@@ -384,19 +396,16 @@ export const quoteTypes: QuoteTypeDef[] = [
         name: "package",
         label: "Package",
         type: "select",
-        options: uniqueOptions([
-          "CS-1610 (1.6 x 1.0 mm SMD)",
-          "CS-2012 (2.0 x 1.2 mm SMD)",
-          "CS-3215 (3.2 x 1.5 mm SMD)",
-          "CS-306 (cylinder 3 x 8 mm)",
-          "CS-405 (cylinder SMD)",
-          "CS-406 (cylinder SMD)",
-          "CS-519",
-          "CS-146",
-          ...officialCrystalModels.filter((model) => /^CS-/i.test(model)),
-          "Not sure",
-        ]),
-        defaultValue: "CS-3215 (3.2 x 1.5 mm SMD)",
+        options: mergeOptions(
+          officialCrystalModels.filter((model) => /^CS-/i.test(model)),
+          [
+            "CS-1610 (1.6 x 1.0 mm SMD)",
+            "CS-2012 (2.0 x 1.2 mm SMD)",
+            "CS-405 (cylinder SMD)",
+            "CS-406 (cylinder SMD)",
+          ],
+        ),
+        defaultValue: officialCrystalModels.find((model) => model.startsWith("CS-3215")) ?? "CS-3215",
       },
       {
         name: "frequency",

@@ -108,7 +108,7 @@
   --secondary-foreground: 220 50% 15%;
 
   --muted: 220 20% 94%;
-  --muted-foreground: 220 15% 45%;
+  --muted-foreground: 220 18% 28%;
 
   --accent: 215 90% 40%;
   --accent-foreground: 0 0% 100%;
@@ -357,4 +357,9 @@
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
   }
+}
+
+/* Small labels using slate-500 miss WCAG AA on white and slate-50. */
+.text-slate-500 {
+  color: #334155;
 }
