@@ -42,7 +42,7 @@ const qualityBlocks = [
 const documentRoadmap = [
   "Datasheets",
   "RoHS / REACH",
-  "IATF / ISO quality documents",
+  "IATF 16949 and ISO 14001 documents",
   "Reliability reports",
   "Material declarations",
   "Project-specific QA requests",

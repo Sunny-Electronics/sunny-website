@@ -69,6 +69,7 @@ function applyMeta(html, { title, description, route, jsonLd }) {
     );
   } else if (route !== "/") {
     next = next.replace(jsonLdPattern, "");
+    next = next.replace(/<link id="hero-preload"[^>]*>\s*/g, "");
   }
   return next;
 }

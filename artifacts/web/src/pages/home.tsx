@@ -59,33 +59,38 @@ export default function Home() {
       </nav>
 
       <section
-        className="relative overflow-hidden border-b border-black/5 pt-28 lg:min-h-[min(820px,88vh)] lg:pt-28"
+        className="relative overflow-visible border-b border-black/5 pt-28 lg:min-h-[min(820px,88vh)] lg:pt-28"
         style={{
           background:
             "radial-gradient(circle at 72% 24%, rgba(59, 130, 246, 0.12), transparent 32%), linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%)",
         }}
       >
-        <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 z-10"
-            style={{
-              background:
-                "linear-gradient(90deg, #fff 0%, rgba(255,255,255,0.94) 32%, rgba(255,255,255,0.62) 58%, rgba(255,255,255,0.2) 100%)",
-            }}
-          />
-          <div className="absolute inset-x-0 bottom-0 z-10 h-44 bg-gradient-to-t from-[#f5f5f7] to-transparent" />
-          <picture className="pointer-events-none absolute right-0 top-24 hidden h-[400px] w-[320px] lg:block xl:right-4 xl:top-28 xl:h-[560px] xl:w-[640px]">
-            <source srcSet="/images/products-photo.avif" type="image/avif" />
-            <source srcSet="/images/products-photo.webp" type="image/webp" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[calc(100%+9rem)]">
+          <picture className="absolute -right-[18%] top-36 h-[420px] w-[420px] opacity-40 sm:-right-[6%] sm:top-28 sm:h-[520px] sm:w-[520px] sm:opacity-50 lg:right-[-12%] lg:top-2 lg:h-[900px] lg:w-[980px] lg:opacity-100 xl:right-[-6%] xl:h-[980px] xl:w-[1100px]">
+            <source srcSet="/images/hero-components.avif" type="image/avif" />
+            <source srcSet="/images/hero-components.webp" type="image/webp" />
             <img
-              src="/images/products-photo.jpg"
+              src="/images/hero-components.png"
               fetchPriority="high"
               width={1024}
               height={1024}
-              alt="Sunny Electronics Corp. crystal units and oscillators"
-              className="h-full w-full object-contain object-right object-top opacity-80 mix-blend-multiply saturate-[0.95]"
+              alt=""
+              className="h-full w-full object-contain object-right object-top"
+              style={{
+                WebkitMaskImage:
+                  "radial-gradient(ellipse at 60% 46%, #000 48%, transparent 76%)",
+                maskImage:
+                  "radial-gradient(ellipse at 60% 46%, #000 48%, transparent 76%)",
+              }}
             />
           </picture>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, #f7f8fa 0%, rgba(247,248,250,0.96) 30%, rgba(247,248,250,0.78) 48%, rgba(247,248,250,0.28) 66%, rgba(247,248,250,0) 80%)",
+            }}
+          />
         </div>
 
         <div className="max-w-7xl mx-auto px-6 relative z-10 flex w-full items-start pb-16 lg:items-center lg:pb-32">
@@ -442,7 +447,7 @@ export default function Home() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: "Automotive", desc: "AEC-Q200 compliant solutions for ADAS, infotainment, and EV powertrain systems. Partnering with Tier-1 automotive suppliers worldwide." },
+              { title: "Automotive", desc: "AEC-Q200 compliant automotive series are available for ADAS, infotainment, and EV powertrain programs. Partnering with Tier-1 automotive suppliers worldwide." },
               { title: "Telecommunications", desc: "Low phase noise oscillators for 5G base stations, network infrastructure, and fiber optic systems requiring precise timing." },
               { title: "Consumer & IoT", desc: "Ultra-miniature components for wearables, smart home devices, and connected sensors. Trusted by leading consumer brands." },
               { title: "Industrial & Medical", desc: "Ruggedized timing solutions for industrial automation, medical devices, and defense applications requiring extreme reliability." }
@@ -494,7 +499,7 @@ export default function Home() {
                 <div className="p-6 bg-background rounded-xl border border-border shadow-sm">
                   <Award className="w-8 h-8 text-primary mb-4" />
                   <h4 className="font-bold mb-2">Certified Quality</h4>
-                  <p className="text-sm text-muted-foreground">ISO 9001, IATF 16949, and AEC-Q200 compliance across all product lines.</p>
+                  <p className="text-sm text-muted-foreground">IATF 16949 and ISO 14001 certified for the design and production of quartz crystals, crystal oscillators and crystal filters. AEC-Q200 compliant automotive series available.</p>
                 </div>
               </div>
             </motion.div>
