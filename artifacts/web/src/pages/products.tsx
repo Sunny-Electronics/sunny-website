@@ -243,11 +243,11 @@ export default function Products() {
         <section className="border-b border-slate-200 bg-slate-100">
           <div className="mx-auto max-w-7xl px-5 py-12">
             <div className="max-w-4xl">
-              <p className="mb-3 text-sm font-bold uppercase tracking-wide text-primary">
-                Verified Sunny Products
+              <p className="mb-3 text-lg font-bold uppercase tracking-wide text-primary md:text-2xl">
+                Sunny Products
               </p>
               <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
-                96 public models across four frequency-control families.
+                4 Main Frequency-Control Models
               </h1>
               <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600">
                 Browse every public model listed by Sunny Electronics. Tuning-fork

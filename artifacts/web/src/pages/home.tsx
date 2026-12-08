@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ChevronRight, Cpu, RadioReceiver, Activity, Globe2, ShieldCheck, ArrowRight, Factory, TrendingUp, Award, Users, Search, Upload, FileText, ClipboardCheck, Hash } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -30,10 +30,6 @@ const quickActions = [
 ];
 
 export default function Home() {
-  const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
-
   const meta = siteSeo.pages["/"];
 
   return (
@@ -69,10 +65,7 @@ export default function Home() {
             "radial-gradient(circle at 72% 24%, rgba(59, 130, 246, 0.12), transparent 32%), linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%)",
         }}
       >
-        <motion.div
-          className="absolute inset-0 z-0"
-          style={{ y, opacity }}
-        >
+        <div className="absolute inset-0 z-0">
           <div
             className="absolute inset-0 z-10"
             style={{
@@ -81,7 +74,7 @@ export default function Home() {
             }}
           />
           <div className="absolute inset-x-0 bottom-0 z-10 h-44 bg-gradient-to-t from-[#f5f5f7] to-transparent" />
-          <picture>
+          <picture className="pointer-events-none absolute right-0 top-24 hidden h-[400px] w-[320px] lg:block xl:right-4 xl:top-28 xl:h-[560px] xl:w-[640px]">
             <source srcSet="/images/products-photo.avif" type="image/avif" />
             <source srcSet="/images/products-photo.webp" type="image/webp" />
             <img
@@ -90,10 +83,10 @@ export default function Home() {
               width={1024}
               height={1024}
               alt="Sunny Electronics Corp. crystal units and oscillators"
-              className="absolute inset-y-10 right-[-8%] h-[82%] w-[72%] object-contain object-right opacity-80 mix-blend-multiply saturate-[0.95] lg:right-[-4%]"
+              className="h-full w-full object-contain object-right object-top opacity-80 mix-blend-multiply saturate-[0.95]"
             />
           </picture>
-        </motion.div>
+        </div>
 
         <div className="max-w-7xl mx-auto px-6 relative z-10 flex w-full items-start pb-16 lg:items-center lg:pb-32">
           <div className="max-w-[720px]">
@@ -106,7 +99,7 @@ export default function Home() {
                 <span className="w-2 h-2 rounded-full bg-primary" />
                 Precision Frequency Control Since 1966
               </div>
-              <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[0.98] tracking-tight text-slate-950 md:mb-6 md:text-7xl lg:text-[86px]">
+              <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-[0.98] tracking-tight text-slate-950 md:mb-6 md:text-6xl xl:text-[86px]">
                 The Heartbeat of <br/>
                 <span className="text-primary">Global Innovation.</span>
               </h1>
